@@ -73,8 +73,55 @@
   }
   window.addEventListener("hashchange",render);
 
+  // ───── JOURNEY STRIP ─────
+  // Rendered at the top of contentEl on non-home pages only.
+  // Slim chip row; click expands full step descriptions.
+  //   module → step 3 active  |  gap → step 4  |  resources → step 5
+  var JOURNEY_SHORT=["Check your data","List causes","Pick the gap","Choose ideas","Get started","Track progress"];
+  var journeyExpanded=false;
+
+  function journeyStripHTML(activeStep){
+    var chips="";
+    INTRO_STEPS.forEach(function(s,i){
+      var n=i+1;
+      var cls="journey-chip"+(n===activeStep?" active":n<activeStep?" done":"");
+      chips+='<span class="'+cls+'" title="'+esc(s[1])+'"><span class="jc-num">'+n+'</span><span class="jc-label">'+esc(JOURNEY_SHORT[i])+'</span></span>';
+      if(i<INTRO_STEPS.length-1) chips+='<span class="journey-sep">&#8250;</span>';
+    });
+    var detail="";
+    INTRO_STEPS.forEach(function(s,i){
+      var n=i+1;
+      var cls="jd-step"+(n===activeStep?" active":n<activeStep?" done":"");
+      detail+='<div class="'+cls+'"><span class="jd-num">Step '+n+'</span><p class="jd-text">'+esc(s[1])+'</p></div>';
+    });
+    var detailOpen=journeyExpanded?' open':'';
+    var chevron=journeyExpanded?'&#9652;':'&#9662;';
+    return '<div id="journeyStrip" class="visible">'
+      +'<div class="journey-bar" id="journeyBar">'
+      +'<div class="journey-chips">'+chips+'</div>'
+      +'<span class="journey-expand-btn" id="journeyExpandBtn">How to use '+chevron+'</span>'
+      +'</div>'
+      +'<div class="journey-detail'+detailOpen+'" id="journeyDetail">'
+      +'<div class="journey-detail-inner">'+detail+'</div>'
+      +'</div></div>';
+  }
+
+  function wireJourneyStrip(){
+    var strip=document.getElementById("journeyStrip");
+    if(!strip) return;
+    var bar=document.getElementById("journeyBar");
+    bar.addEventListener("click",function(){
+      journeyExpanded=!journeyExpanded;
+      var det=document.getElementById("journeyDetail");
+      var btn=document.getElementById("journeyExpandBtn");
+      if(journeyExpanded){ det.classList.add("open"); btn.innerHTML='How to use &#9652;'; }
+      else { det.classList.remove("open"); btn.innerHTML='How to use &#9662;'; }
+    });
+  }
+
   // ───── SIDEBAR ─────
   var moduleNavEl=document.getElementById("moduleNav");
+
   function buildSidebar(activeModId,activeGapId,activeView){
     var html='<div class="sidebar-home" id="sidebarHome">&#8962; Home</div>';
     MODULES.forEach(function(mod){
@@ -91,6 +138,7 @@
     html+='<div class="sidebar-divider"></div>';
     html+='<div class="sidebar-resources'+(activeView==='resources'?' active':'')+'" id="sidebarResources">&#128196; Additional Resources</div>';
     moduleNavEl.innerHTML=html;
+
 
     document.getElementById("sidebarHome").addEventListener("click",function(){ navigate(null,null); });
     document.getElementById("sidebarResources").addEventListener("click",function(){ navigate(null,null,{view:"resources"}); });
@@ -171,10 +219,17 @@
   // ───── MODULE OVERVIEW ─────
   function renderModule(mod){
     var ideaCount=mod.gaps.reduce(function(s,g){ return s+g.ideas.length; },0);
-    var html='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>'+esc(mod.name)+'</div>';
+    var html=journeyStripHTML(3);
+    html+='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>'+esc(mod.name)+'</div>';
     html+='<div class="mod-header"><h2>'+esc(mod.name)+'</h2>';
     html+='<div class="mod-stats"><span class="stat-pill">'+mod.gaps.length+' gaps</span><span class="stat-pill">'+ideaCount+' change ideas</span>';
     html+='<button class="copy-link-btn" id="copyModuleLinkBtn">&#128279; Copy link to this module</button></div></div>';
+
+    // Reflective prompt
+    html+='<div class="reflect-prompt">';
+    html+='<span class="reflect-q">What challenge are you trying to address at your facility?</span>';
+    html+=' <span class="reflect-i">Select the gap below that best describes it to see tested change ideas.</span>';
+    html+='</div>';
 
     // Build filter chips for gap_type or IPC categories
     var types=[...new Set(mod.gaps.map(function(g){ return g.gap_type||g.category||"General"; }))].filter(Boolean);
@@ -200,6 +255,7 @@
     html+='</div>';
 
     contentEl.innerHTML=html;
+    wireJourneyStrip();
     contentEl.querySelector('[data-nav-home]').addEventListener("click",function(e){ e.preventDefault(); navigate(null,null); });
     contentEl.querySelectorAll(".gap-card").forEach(function(el){
       el.addEventListener("click",function(){ navigate(el.getAttribute("data-mod"),el.getAttribute("data-gap")); });
@@ -230,7 +286,8 @@
   // ───── GAP DETAIL ─────
   function renderGap(mod,g){
     var typeLabel=g.gap_type||g.category||"";
-    var html='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>';
+    var html=journeyStripHTML(4);
+    html+='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>';
     html+='<a href="#/'+encodeURIComponent(mod.id)+'" data-nav-mod>'+esc(mod.name)+'</a><span class="sep">&#9656;</span>'+esc(g.title)+'</div>';
 
     html+='<div class="gap-detail-header">';
@@ -267,6 +324,7 @@
     html+='</div>';
 
     contentEl.innerHTML=html;
+    wireJourneyStrip();
     contentEl.querySelector('[data-nav-home]').addEventListener("click",function(e){ e.preventDefault(); navigate(null,null); });
     contentEl.querySelector('[data-nav-mod]').addEventListener("click",function(e){ e.preventDefault(); navigate(mod.id,null); });
 
@@ -302,7 +360,8 @@
 
   // ───── ADDITIONAL RESOURCES ─────
   function renderResources(){
-    var html='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>Additional Resources</div>';
+    var html=journeyStripHTML(5);
+    html+='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>Additional Resources</div>';
     html+='<h2 class="res-title">Additional Resources</h2>';
     html+='<p class="res-intro">Supporting tools included in the NEST360 Change Package for facilitation of QI meetings and clinical skill assessment.</p>';
     ADD_RESOURCES.forEach(function(r){
@@ -318,6 +377,7 @@
     });
     html+='<p class="res-note">The full text of these templates is available in the NEST360 Change Package PDF (August 2025).</p>';
     contentEl.innerHTML=html;
+    wireJourneyStrip();
     contentEl.querySelector('[data-nav-home]').addEventListener("click",function(e){ e.preventDefault(); navigate(null,null); });
   }
 
