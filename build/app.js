@@ -36,6 +36,21 @@
     if(f) f.textContent=MODULES.length+" modules \u00b7 "+g+" coverage gaps \u00b7 "+i+" change ideas";
   })();
 
+  // Version label (header and footer) comes from data/_meta.yaml
+  (function(){
+    var major=String(VERSION).replace(/\.0$/,"");
+    var label="Version "+major+" \u00b7 "+(DATA.release_date||"");
+    ["brandVer","footVer"].forEach(function(id){ var el=document.getElementById(id); if(el) el.textContent=label; });
+  })();
+  // Keep the sidebar tucked under the header whatever size the header is
+  function setHeaderHeight(){
+    var h=document.querySelector("header.topbar");
+    if(h) document.documentElement.style.setProperty("--hh",h.offsetHeight+"px");
+  }
+  window.addEventListener("resize",setHeaderHeight);
+  window.addEventListener("load",setHeaderHeight);
+  setHeaderHeight();
+
   // ───── MODULE ICONS (original line-icon set, one per clinical theme) ─────
   // CPAP: lungs + airway · KMC: heart with baby mark (skin-to-skin) ·
   // Hypothermia: thermometer · Phototherapy: sun/light · IPC: shield
@@ -87,7 +102,7 @@
   //   module → step 3 active  |  gap → step 4  |  resources → step 5
   var JOURNEY_SHORT=["Check your data","List causes","Pick the gap","Choose ideas","Get started","Track progress"];
   var journeyExpanded=false;
-  var UMBRELLA_LABEL="Common causes of low coverage";
+  var UMBRELLA_LABEL="What is getting in the way";
 
   function journeyStripHTML(activeStep){
     var chips="";
@@ -141,7 +156,7 @@
     MODULES.forEach(function(mod){
       var isA=mod.id===activeModId;
       html+='<div class="module-toggle'+(isA?' active open':'')+(isA?' active':'')+'" data-mod="'+mod.id+'">';
-      html+='<span class="mt-label"><span class="mt-icon">'+moduleIcon(mod.id,16)+'</span>'+esc(mod.short)+'</span><span class="chev">&#9656;</span></div>';
+      html+='<span class="mt-label"><span class="mt-icon">'+moduleIcon(mod.id,26)+'</span>'+esc(mod.short)+'</span><span class="chev">&#9656;</span></div>';
       html+='<div class="gap-list'+(isA?' open':'')+'" data-modlist="'+mod.id+'">';
       mod.gaps.forEach(function(g){
         var isG=isA&&g.id===activeGapId;
@@ -196,53 +211,53 @@
 
   // ───── HOME ─────
   function renderHome(){
-    var html='<div class="hero">';
-    html+='<div class="hero-body"><div class="hero-eyebrow">NEST360 Quality Improvement</div>';
-    html+='<h2>Change Package Navigator</h2>';
-    html+='<p>Browse '+MODULES.reduce(function(t,m){return t+m.gaps.reduce(function(u,g){return u+g.ideas.length;},0);},0)+' tested change ideas across '+MODULES.reduce(function(t,m){return t+m.gaps.length;},0)+' coverage gaps in '+MODULES.length+' neonatal care modules. Select a module to find common causes of low coverage, or search across all modules.</p>';
-    html+='<div class="hero-meta"><span class="version-tag">Change Package v'+esc(VERSION)+'</span><span class="hero-meta-sep">&#183;</span><span>August 2025</span></div></div>';
-    html+='</div>';
+    var totalIdeas=0,totalGaps=0;
+    MODULES.forEach(function(m){ totalGaps+=m.gaps.length; m.gaps.forEach(function(g){ totalIdeas+=g.ideas.length; }); });
+    var html='<section class="home-intro">';
+    html+='<h2 class="home-title">Find the problem you see at your hospital, and the <span class="mark">change ideas</span> other teams have used.</h2>';
+    html+='<p>Everything here comes from the NEST360 Change Package. Work through the six steps below, or go straight to a clinical area.</p>';
+    html+='<div class="statband">';
+    html+='<div class="stat"><b>'+totalIdeas+'</b><span>change ideas</span></div>';
+    html+='<div class="stat"><b>'+totalGaps+'</b><span>gaps to choose from</span></div>';
+    html+='<div class="stat"><b>'+MODULES.length+'</b><span>clinical areas</span></div>';
+    html+='</div></section>';
 
-    html+='<div class="section-label">How to use this resource</div>';
+    html+='<div class="section-label">Six steps</div>';
     html+='<div class="steps-grid">';
-    // Step 1-4 lead to the clinical area picker (gaps and change ideas live inside
+    // Steps 1-4 lead to the clinical area list (gaps and change ideas live inside
     // each area); steps 5-6 lead to Additional Resources.
-    var STEP_GO=["Choose your area","Choose your area first","Choose your area first","Choose your area first","See resources","See resources"];
+    var STEP_GO=["Pick an area","Pick an area to begin","Pick an area to begin","Pick an area to begin","Open resources","Open resources"];
     INTRO_STEPS.forEach(function(s,i){
       html+='<div class="step-card clickable" role="button" tabindex="0" data-step="'+(i+1)+'">'
-        +'<div class="step-num">'+esc(s[0])+'</div><p>'+esc(s[1])+'</p>'
+        +'<div class="sc-step">Step</div><span class="step-num"><span class="hl">'+(i+1)+'</span></span><p>'+esc(s[1])+'</p>'
         +'<span class="step-go">'+STEP_GO[i]+' &#8594;</span></div>';
     });
     html+='</div>';
 
-    html+='<div class="section-label" id="modulesSection">Clinical modules</div>';
+    html+='<div class="section-label" id="modulesSection">Clinical areas</div>';
     html+='<div class="pick-hint" id="pickHint"></div>';
     html+='<div class="module-grid" id="moduleGrid">';
-    // Module accent colours stay strictly within NEST360's confirmed brand family
-    // (navy + two tints, teal + one shade, gold) — no invented off-brand hues.
-    var COLORS=["#094267","#0f8b8d","#c99a3c","#0a6668","#5f849c","#2d6a8a","#a67c2e"];
     MODULES.forEach(function(mod,i){
       var ideaCount=mod.gaps.reduce(function(s,g){ return s+g.ideas.length; },0);
-      var cq=mod.gaps.filter(function(g){ return g.gap_type==="Care quality"||g.category; }).length;
-      html+='<div class="module-card" data-mod="'+mod.id+'" style="border-top-color:'+COLORS[i]+';">';
-      html+='<div class="mc-icon" style="background:'+COLORS[i]+'22;color:'+COLORS[i]+'">'+moduleIcon(mod.id,22)+'</div>';
-      html+='<h3>'+esc(mod.name)+'</h3>';
-      html+='<div class="mc-stats">';
-      html+='<span>'+mod.gaps.length+' gaps</span><span class="dot">&#183;</span><span>'+ideaCount+' change ideas</span>';
-      html+='</div></div>';
+      html+='<div class="module-card" role="button" tabindex="0" data-mod="'+mod.id+'">';
+      html+='<div class="mc-top"><span class="mc-num">'+(i<9?'0':'')+(i+1)+'</span>'+moduleIcon(mod.id,34)+'</div>';
+      html+='<h3><span class="hl">'+esc(mod.name)+'</span></h3>';
+      html+='<div class="mc-stats"><span>'+mod.gaps.length+' gaps</span><span class="dot">&#183;</span><span>'+ideaCount+' change ideas</span></div></div>';
     });
     html+='</div>';
 
     contentEl.innerHTML=html;
     contentEl.querySelectorAll(".module-card").forEach(function(el){
-      el.addEventListener("click",function(){ navigate(el.getAttribute("data-mod"),null); });
+      function open(){ navigate(el.getAttribute("data-mod"),null); }
+      el.addEventListener("click",open);
+      el.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
     });
     contentEl.querySelectorAll(".step-card.clickable").forEach(function(el){
       function go(){
         var n=parseInt(el.getAttribute("data-step"),10);
         if(n>=5){ location.hash="#/resources"; return; }
-        pickArea(n===1?"Which clinical area has the coverage gap you want to address?"
-                      :"Pick a clinical area first. The causes (gaps) and change ideas are inside each one.");
+        pickArea(n===1?"Which clinical area is the problem in?"
+                      :"Start by picking an area. The gaps and change ideas are listed inside each one.");
       }
       el.addEventListener("click",go);
       el.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
@@ -271,8 +286,8 @@
 
     // Reflective prompt
     html+='<div class="reflect-prompt">';
-    html+='<span class="reflect-q">What challenge are you trying to address at your facility?</span>';
-    html+=' <span class="reflect-i">Select the gap below that best describes it to see tested change ideas.</span>';
+    html+='<span class="reflect-q">What is getting in the way at your hospital?</span>';
+    html+=' <span class="reflect-i">Pick the closest match below to see change ideas.</span>';
     html+='</div>';
 
     // Build filter chips for gap_type or IPC categories
@@ -283,7 +298,7 @@
     html+='<div class="section-label">'+UMBRELLA_LABEL+'</div>';
     if(hasFilter){
       html+='<div class="filter-bar" id="filterBar">';
-      html+='<button class="filter-chip active" data-filter="all">Show every cause</button>';
+      html+='<button class="filter-chip active" data-filter="all">Show all</button>';
       types.forEach(function(t){
         html+='<button class="filter-chip" data-filter="'+esc(t)+'">'+esc(t)+'</button>';
       });
@@ -293,9 +308,9 @@
     html+='<div class="gap-card-grid" id="gapCardGrid">';
     mod.gaps.forEach(function(g){
       var typeLabel=g.category||"";
-      html+='<div class="gap-card" data-mod="'+mod.id+'" data-gap="'+g.id+'" data-type="'+esc(typeLabel)+'">';
+      html+='<div class="gap-card" role="button" tabindex="0" data-mod="'+mod.id+'" data-gap="'+g.id+'" data-type="'+esc(typeLabel)+'">';
       if(typeLabel) html+='<div class="gc-label">'+esc(typeLabel)+'</div>';
-      html+='<h4>'+esc(g.title)+'</h4>';
+      html+='<h4><span class="hl">'+esc(g.title)+'</span></h4>';
       html+='<div class="gc-count">'+g.ideas.length+' change idea'+(g.ideas.length===1?'':'s')+'</div>';
       html+='</div>';
     });
@@ -305,7 +320,9 @@
     wireJourneyStrip();
     contentEl.querySelector('[data-nav-home]').addEventListener("click",function(e){ e.preventDefault(); navigate(null,null); });
     contentEl.querySelectorAll(".gap-card").forEach(function(el){
-      el.addEventListener("click",function(){ navigate(el.getAttribute("data-mod"),el.getAttribute("data-gap")); });
+      function open(){ navigate(el.getAttribute("data-mod"),el.getAttribute("data-gap")); }
+      el.addEventListener("click",open);
+      el.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
     });
     document.getElementById("copyModuleLinkBtn").addEventListener("click",function(){
       var url=window.location.origin+window.location.pathname+"#/"+encodeURIComponent(mod.id);
@@ -355,7 +372,7 @@
     g.ideas.forEach(function(idea,idx){
       html+='<div class="idea-item" id="idea-'+idx+'">';
       html+='<div class="idea-header" data-idx="'+idx+'">';
-      html+='<div class="idea-header-left"><span class="idea-num">Idea '+(idx+1)+'</span><span class="idea-title-preview">'+esc(idea.idea)+'</span></div>';
+      html+='<div class="idea-header-left"><span class="idea-num">Idea '+(idx+1)+'</span><span class="idea-title-preview"><span class="hl">'+esc(idea.idea)+'</span></span></div>';
       html+='<button class="idea-expand-btn"><span class="btn-chev">&#9656;</span> Open</button></div>';
       html+='<div class="idea-body">';
       html+='<div class="ib-field"><span class="ib-fl">Change idea</span><p class="ib-fv idea-main-text">'+esc(idea.idea)+'</p></div>';
@@ -408,7 +425,7 @@
     var html=journeyStripHTML(5);
     html+='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>Additional Resources</div>';
     html+='<h2 class="res-title">Additional Resources</h2>';
-    html+='<p class="res-intro">Supporting tools included in the NEST360 Change Package for facilitation of Quality Improvement (QI) meetings and clinical skill assessment.</p>';
+    html+='<p class="res-intro">Templates from the Change Package for running improvement meetings and checking staff skills.</p>';
     ADD_RESOURCES.forEach(function(r){
       html+='<div class="res-card">';
       html+='<h3>'+esc(r.title)+'</h3>';
@@ -420,7 +437,7 @@
       }
       html+='</div>';
     });
-    html+='<p class="res-note">The full text of these templates is available in the NEST360 Change Package PDF (August 2025).</p>';
+    html+='<p class="res-note">The full text of these templates is in the NEST360 Change Package PDF.</p>';
     contentEl.innerHTML=html;
     wireJourneyStrip();
     contentEl.querySelector('[data-nav-home]').addEventListener("click",function(e){ e.preventDefault(); navigate(null,null); });

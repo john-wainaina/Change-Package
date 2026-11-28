@@ -5,7 +5,7 @@ Format: `## [version] – Date`, then bullet points grouped by module or type of
 
 ---
 
-## [Unreleased] – November 2026
+## [2.0] – November 2026
 
 ### Added
 - **Oxygen therapy** module — 8 coverage gaps, 33 change ideas
@@ -13,6 +13,9 @@ Format: `## [version] – Date`, then bullet points grouped by module or type of
 - Clickable how-to steps on the home page and in the journey strip
 
 ### Changed
+- New look based on the NEST360 logo colours: square tiles with a hard shadow, a highlighter-pen stroke on key words, no gold; larger header (2x) and sidebar (1.5x)
+- Version and date shown in the header and footer (set in `data/_meta.yaml`)
+- Plainer wording for the text written for this tool (home page, prompts, labels); change ideas, gaps and steps are unchanged
 - Official NEST360 logo in the header
 - Change ideas start collapsed; care/data quality grouping replaced by one label ("Common causes of low coverage")
 - Acronyms are spelled out automatically at build time (see `ACRONYM_GROUPS` in `build/build.py`)
