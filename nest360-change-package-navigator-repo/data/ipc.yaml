@@ -1,0 +1,364 @@
+id: ipc
+name: Infection Prevention and Control (IPC)
+short: IPC
+gaps:
+- id: hand-hygiene
+  title: Poor hand hygiene practice by health care providers
+  category: Infection protection prevention
+  ideas:
+  - idea: Hand hygiene campaign
+    rationale: The hand hygiene campaign through healthcare workers' (HCW) consistent hand washing practice using running
+      water and amicrobial soaps or soaps at each sink within the NBU. Opportunities for hand hygiene will be before and after
+      patient contact, after contact with a source of microorganisms (i.e., body fluids and substances, mucous membranes,
+      broken skin, or inanimate objects that are likely to be contaminated), and after removing gloves
+    measure: Hand hygiene campaign conducted (Yes/No)
+    resources:
+    - 'WHO resource considerations for investing in hand hygiene improvement in health care facilities Guide to local production:
+      WHO- recommended handrub formulations WHO brief hand hygiene for all initiative: improving access and behavior in health
+      care facilities'
+  - idea: Improving use of hand rub
+    rationale: By availing a 60% isopropyl alcohol handrub containing 0.5% chlorhexidine gluconate as a waterless alternative
+      for hand hygiene practices. Opportunities for hand rub were before and after patient contact, after contact with a source
+      of microorganisms, and after removing gloves
+    measure: Percentage of healthcare providers who are using hand rub
+  - idea: Hand hygiene compliance observation
+    rationale: weekly 1-hour hand hygiene observations will occur during any 8-hour shift on weekdays or weekends. NBU nurses,
+      randomly assigned by the head nurse, will anonymously record hand hygiene opportunities and compliance using a standard
+      checklist. Errors will be discussed privately with individual HCWs to maintain confidentiality.
+    measure: Percentage of five moment of hand hygiene compliance by healthcare providers
+  - idea: Hand hygiene education
+    rationale: Well-structured educational sessions on proper hand hygiene techniques and the use of hand-cleansing agents
+      will be provided to all HCWs, interns, and residents. NBU fellows/senior staff will incorporate this training into monthly
+      resident orientations, while new HCWs will receive it as part of their onboarding. Training covers nurses, physicians,
+      therapists, technicians, and social workers.
+    measure: Percentage of healthcare providers trained on hand hygiene
+  - idea: Posting Hand hygiene cartoons
+    rationale: Posting cartoons showing the correct steps for handwashing on the wall above each sink, or where they could
+      be conveniently will be seen by HCWs. Labels with the slogan "Clean Hands, Prevent Infection" will be permanently placed
+      in easily visible sites such as on treatment carts and digital weight scales, next to any machine, and at the supply
+      shelves.
+    measure: Hand hygiene cartoons/poster posted (Yes/No)
+  - idea: Public praise for HCW who performed hand hygiene appropriately
+    rationale: Public praise (e.g. Recognition certificate) will be given by the head nurse at the monthly NBU staff meeting
+      to each HCW who performed hand hygiene appropriately.
+    measure: Number of HCW who receive public praise for hand hygiene
+- id: iv-insertion
+  title: Poor IV insertion and care infection prevention practice
+  category: Infection protection prevention
+  ideas:
+  - idea: IV line Insertion clinician asepsis bundle
+    rationale: 'Introduce clinical bundle for safe insertion of IV line with appropriate check list introduction. The safe
+      IV line insertion bundle will have the following elements: 2 min procedural hand wash, Sterile gloves and gown, Hat
+      and mask.'
+    measure: Percentage of IV insertion conducted as per the protocol among observed
+    resources:
+    - Guidelines for the prevention of intravascular catheter-related infections
+  - idea: Change IV lines every 5 days
+    rationale: This possible solution aims to reduce the incidence of neonatal sepsis in the Neonatal Care Unit (NNU) by implementing
+      a protocol to change intravenous (IV) lines every 3 days. Frequent replacement of IV lines is a crucial infection prevention
+      strategy that helps minimize the risk of bacterial contamination and subsequent bloodstream infections in vulnerable
+      newborns.
+    measure: Percentage of admitted Neonate IV line changed at least every 5 days
+- id: adherence
+  title: Poor adherence to IPC protocol by health care workers
+  category: Infection protection prevention
+  ideas:
+  - idea: Group reinforcement of IPC protocol in every shift change- handing- taking over time
+    rationale: Staff members briefly discussed aseptic practices during handing-taking over time, using protocols and presentations.
+      the session was designed to last <5 min and conducted during the shift change nursing huddle. These sessions will be
+      carried out for 3 days in every shift change. During all the opportunities, the nursing staff could find time during
+      shift changes to discuss aseptic practices and to increase awareness among themselves.
+    measure: Number of group reinforcement session conducted during shift change
+    resources:
+    - 'Newborn guideline of care: Infection prevention & control'
+    - 'WHO brief: Nurses and midwives critical for infection prevention and control'
+  - idea: Adherence to barrier nursing protocol
+    rationale: Barrier nursing protocol will be developed by the infection control nurse and introduced in the NBU. The protocol
+      included using separate gowns, wearing gloves, caps and masks, and regular cleaning of the environment of the septic
+      neonate, in addition to the usual aseptic practices. A checklist of the protocol with timings for the activities will
+      be placed near every bed of any neonate suspected of or having proven sepsis. The nursing staff could adhere to the
+      protocol with the expectation of preventing the spread of infection in the unit.
+    measure: Percentage adherence to barrier nursing protocol
+  - idea: Supervision for HCWs on IPC
+    rationale: Weekly classes on infection control procedures on the wards will be conducted by the Nursing Supervisor with
+      nurses and caregivers. The head of the Infection Control Committee also conducted classes on a regular basis with the
+      nurses, with special reference to specimen collection, aseptic measures, and basics of microbiology related to nosocomial
+      infections. Practices were reinforced through daily supervision by the Nursing Supervisor.
+    measure: Percentage of IPC supervision conducted as per the plan
+  - idea: IPC regular training of newly posted residents and staff
+    rationale: A programme will be created to newly joined members in the NBU by designated QI team members. Simple theoretical
+      and practical classes will be taken for new members. Before and after questionnaires will be formulated to evaluate
+      their level of understanding. Every new member will be taught within a few days of joining, and the responsibility will
+      be assigned to the senior nursing staff and the infection control nurse.
+    measure: Percentage of newly posted resident and staff trained on IPC
+  - idea: Change CPAP water daily using color coded water bottles, discarding unused water and replacing it with fresh, sterile
+      water
+    rationale: Using color-coded bottles can make it easier for staff to remember to switch CPAP sterile water since it provides
+      a simple, routine practice that all staff can follow
+    measure: Percentage of CPAP machines that have the current colored water bottle during a unit audit
+  - idea: Implement the "speak up protocol for IPC issues during neonatal unit rounds
+    rationale: The "Speak Up" change idea is a patient safety initiative designed to reduce HAIs by encouraging healthcare
+      providers to speak up boldly and report any observed breaches in IPC protocols. Often, HAIs result from unnoticed or
+      unaddressed lapses in hand hygiene, use of personal protective equipment, or safe injection practices. This change idea
+      promotes a culture of accountability and psychological safety, where staff at all levels are empowered to raise concerns
+      without fear of retaliation. It includes training on assertive communication, clear and accessible reporting channels
+      (both anonymous and direct), leadership support to model and reinforce the behavior, and a feedback loop to ensure reports
+      lead to action and learning. By fostering open communication and reinforcing that every team member has a responsibility
+      to protect patients, the protocol aims to improve adherence to IPC standards and ultimately prevent avoidable infections.
+    measure: Percentage of staff that received training or introduction to the "speak up" protocol
+  - idea: Implement a comprehensive NBU sepsis prevention bundle
+    rationale: This bundle combines give critical interventions simultaneous to decrease the occurrence of infections and
+      goes beyond the standard protocol, by focusing on a defined set of interventions as a bundle strategy
+    measure: Percentage adherence to the comprehensive NBU sepsis bundle
+- id: mothers-family
+  title: Poor IPC practice by mothers and family
+  category: Infection protection prevention
+  ideas:
+  - idea: Improving hand hygiene for visitors
+    rationale: Restrictions will be placed on the number of visitors in the wards, and visitors will be required to wash their
+      hands before going to a patient's bedside.
+    measure: Percentage of visitors wash their hands before going to patient bedside
+    resources:
+    - Guideline for the prevention of mother-to-child transmission of communicable infections
+  - idea: IPC Training for mothers and other caregivers
+    rationale: Training in infection control will be provided for a group of three to four mothers and other caregivers on
+      the ward to reinforce health and infection control messages. A logbook of these sessions will be maintained, including
+      documentation of the issues discussed. Emphasis will be further placed on increasing awareness of the importance of
+      infection control and personal hygiene.
+    measure: Percentage of mother and caregiver who received training on IPC
+  - idea: Inspection for mothers or care givers personal hygiene
+    rationale: Nurses will inspect the mother's hygiene, including the fingernails, each day. Caregivers will be given a clean
+      gown each day to wear at the bedside when handling the baby and will be given a box in which to keep dirty items.
+    measure: Number of days mothers' and caregivers' hygiene inspected
+  - idea: Health education to mothers of babies admitted in NBU on hygiene and infection prevention, nutrition, breastfeeding,
+      feeding, prevention of hypothermia, danger signs, KMC, hygiene, etc.
+    rationale: This intervention focuses on providing comprehensive health education to mothers of babies admitted to the
+      NBU, equipping them with essential knowledge and skills to care for their newborns effectively. The health education
+      will cover key topics including hygiene, infection prevention, nutrition, breastfeeding, feeding practices, hypothermia
+      prevention, recognizing danger signs, and the benefits and techniques of Kangaroo Mother Care (KMC).
+    measure: Percentage of mothers who received education on IPC
+- id: environmental-cleaning
+  title: Inappropriate/poor environmental and device cleaning practices by facility housekeepers
+  category: Infection protection prevention
+  ideas:
+  - idea: Providing training for facility supporting staff including porters, housekeepers and their supervisors on environmental
+      cleaning
+    rationale: Training with practical demonstrations on cleaning hospital floors, surfaces, and walls is crucial for reducing
+      healthcare-associated infections (HAIs). It equips staff with standardized techniques, proper use of cleaning agents,
+      and infection prevention practices. Combining brief theoretical sessions, live demonstrations, and hands-on practice
+      ensures immediate application and better retention of best practices.
+    measure: Percentage of housekeeping staffs trained on environmental cleaning
+    resources:
+    - Environmental cleaning and infection prevention and control in healthcare facilities in low- and middle-income countries
+    - Best practices for environmental cleaning in healthcare facilities in resource-limited settings
+    - WHO decontamination and reprocessing of medical devices for healthcare facilities
+  - idea: Appropriate selection and use of detergents and disinfectants
+    rationale: The appropriate selection of detergents and disinfectants for cleaning hospital floors, surfaces, walls, and
+      medical equipment is crucial to maintaining a safe and hygienic healthcare environment. The choice of cleaning agents
+      must consider factors such as the type of surface or material, the level of contamination, and the risk of pathogen
+      transmission.
+    measure: Appropriate detergents and disinfectants selected and used (Yes/No)
+  - idea: Validating environmental cleaning
+    rationale: The CDC Environmental Checklist ensures high standards of terminal cleaning, critical for preventing healthcare-associated
+      infections (HAIs). By systematically validating cleaning processes and focusing on high-touch surfaces, the checklist
+      identifies gaps, ensures compliance, and reduces infection risks. It also enables targeted feedback to cleaning staff,
+      reinforcing proper techniques and improving overall hygiene quality.
+    measure: Percentage of appropriately cleaned surfaces
+  - idea: Staff training and competency assessments on cleaning and decontamination
+    rationale: Conduct regular training sessions on proper cleaning and decontamination techniques, followed by periodic competency
+      assessments to ensure adherence Standardized Cleaning Protocols
+    measure: Percentage of staff trained on equipment cleaning and decontamination and their competency assessed
+  - idea: Visual aids for cleaning guidance
+    rationale: Place laminated visual guides or posters near cleaning stations that outline step-by-step decontamination processes
+      for commonly used equipment.
+    measure: Visual aid on equipment cleaning and decontamination posted (Yes/No)
+  - idea: Enhanced cleaning and decontamination monitoring and feedback systems
+    rationale: Introduce a checklist-based monitoring system where supervisors review cleaning practices and provide real-time
+      feedback.
+    measure: Percentage of appropriate equipment cleaning and decontamination conducted
+  - idea: Maintaining incubators hygiene
+    rationale: The initiative involves implementing a routine weekly schedule for disinfecting incubators using appropriate
+      cleaning agents to eliminate bacteria, viruses, and other contaminants. This process will include thorough cleaning
+      of all surfaces, including any equipment and bedding used inside the incubators, as well as training staff on proper
+      disinfection techniques.
+    measure: Incubator hygiene maintained as per the protocol (Yes, No)
+- id: leadership
+  title: Gaps in leadership buy-in for IPC
+  category: Infection protection prevention
+  ideas:
+  - idea: Avail Personal Protective Equipment (shoes and gowns) for infection prevention and control in NBU
+    rationale: Newborn unit by ensuring that appropriate personal protective equipment (PPE), specifically shoes and gowns,
+      are readily available to healthcare providers and staff. By making PPE more accessible, staff can adhere more consistently
+      to IPC protocols, thus enhancing IP practice in NBU. This initiative involves regular inventory checks, replenishment
+      of PPE supplies, and ensuring that all personnel are trained in the correct use and disposal of these protective items.
+    measure: Adequate PPE material available (Yes/No)
+  - idea: Colored buckets for waste disposal
+    rationale: Colored buckets will be placed in the ward; blue buckets for normal waste and red for potentially infectious
+      or dangerous waste such as syringes, needles, broken tubes, etc.
+    measure: Colored buckets for waste disposal availed near by the care delivery area (Yes/No)
+  - idea: Minor structural renovations
+    rationale: In the NBU a hand washing facility with liquid soap dispenser will be installed and minor repairs will be made
+      to improve infection control measures.
+    measure: Structural renovations (Yes/No)
+- id: proactive
+  title: Poor proactive infection prevention practices
+  category: Infection protection prevention
+  ideas:
+  - idea: Practice clean birth practices
+    rationale: Practicing clean birth practices minimizes the introduction of pathogens during delivery, thereby reducing
+      the risk of infections for mothers and newborns
+    measure: Percentage of deliveries that follow clean birth practices
+  - idea: Practice umbilical cord care including apply chlorohexidine ointment for all babies less than 7 days old
+    rationale: Practicing umbilical cord care with chlorohexidine ointment reduces bacterial colonization at the code site
+      and lowers the risk of neonatal sepsis
+    measure: Percentage of babies who receive appropriate umbilical cord care
+- id: blood-cultures
+  title: Blood cultures not happening before antibiotic administration
+  category: Infection detection practices
+  ideas:
+  - idea: Education and skill enhancement of clinical service providers on Neonatal sepsis early identification and management
+    rationale: A concise training package will be developed based on the SOP. Doctors, nurses and paramedics directly involved
+      with NBU in the demonstration hospitals received one-day training on this package. Regular refreshers trainings will
+      be integrated with daily ward round or if necessary, will be organized quarterly in year one and six monthly in year
+      two to reinforce education and promote knowledge retention.
+    measure: Percentage of healthcare providers who trained on neonatal sepsis
+    resources:
+    - 'NHS Saving Lives: taking blood cultures'
+    - 'Blood culture: a key investigation for diagnosis of bloodstream infections (booklet)'
+    - 'WHO guidelines on drawing blood: best practices in phlebotomy'
+  - idea: Orientation for empowering healthcare providers to draw blood culture before first dose of antibiotic if resident
+      doctor was busy
+    rationale: Teaching sessions-weekly orientation sessions for all day-night shift resident doctors and nurses by power
+      point presentation on the importance of drawing blood culture before antibiotic.
+    measure: Percentage of healthcare providers who received orientation on blood culture
+  - idea: Using social media and posters reminder on drawing blood for culture before antibiotic
+    rationale: Regular WhatsApp reminders and motivational posters on the importance of drawing blood culture before antibiotic
+      with aseptic technique will be send to healthcare providers.
+    measure: WhatsApp reminders sent to healthcare providers (Yes/No)
+  - idea: Ensuring availability of blood culture bottles in patient care area.
+    rationale: Ensuring availability of blood culture bottles in patient care area. Reach agreement with lab department to
+      get culture bottles stock at labor ward and NBU for sample collection. the bottles will be replaced by the lab every
+      fortnight.
+    measure: Percentage of Blood culture bottles availed in patient care area for babies with suspected infection
+  - idea: Maintain enough blood collection bottle for culture in every shift
+    rationale: Handover of culture bottle stock between nursing shifts.
+    measure: Enough blood collection bottle for culture is Maintained in every shift (Yes/No)
+  - idea: Assign a responsible person for on time collection of lab culture results
+    rationale: Assigning someone to collect culture results ensures timely receipt because it becomes a designated responsibility,
+      preventing delays or oversight due to competing care priorities
+    measure: Percentage of shifts that had a lab results person assigned
+- id: sepsis-id
+  title: Poor identification of suspected sepsis cases
+  category: Infection detection practices
+  ideas:
+  - idea: Using Neonatal Healthcare-associated infection Prediction (NeoHoP) score for identifying suspected neonatal HAI
+    rationale: It is an easy-to-use score, consisting of five variables (capillary refill time >3 s, lethargy, abdominal distention,
+      presence of a central venous catheter currently or in the preceding 48 hours and laboratory CRP ≥10 mg/L. A score of
+      ≥2 is well positioned to be used as a ‘rule-in' test.
+    measure: Percentage of suspected neonatal HAI identified using Neonatal Healthcare-associated infection Prediction (NeoHoP)
+      score
+  - idea: Triage, Identification and Rapid Admission
+    rationale: Sick neonates will be prioritized in the emergency department followed by identification of syndromic sepsis
+      through clinical assessment and immediate admission for proper treatment. Neonatal (0-28 days) syndromic sepsis was
+      defined as the presence of any of the following sign/ symptoms-hypothermia, hyperthermia, altered mental status, convulsion,
+      respiratory distress, umbilical infection and not feeding properly.
+    measure: Percentage of sick newborn early triage and d admitted
+  - idea: Introduction of syndromic sepsis checklists and patient record forms
+    rationale: Syndromic Sepsis Fast Assessment Checklist' will be introduced in the NBU. These tools and checklists will
+      be maintained for all children admitted with syndromic sepsis. These checklists will be followed and filled by the on-duty
+      nurse in the NBU.
+    measure: Syndromic sepsis checklists and patient record forms introduced (Yes/No)
+- id: poor-cross-contamination-prevention
+  title: Poor cross contamination prevention
+  ideas:
+  - idea: Isolate septic cases and assign nursing staff that only manage sepsis cases
+    rationale: Isolating these newborns and assigning them a specific nurse minimizes contact between infected and non-infected
+      babies, reducing the risk of spreading infection within the unit
+    measure: Percentage of septic cases that are assigned a specific nurse
+- id: antibiotic-guidelines
+  title: Poor adherence to antibiotic administration guidelines
+  category: Infection care
+  resources:
+  - 'Newborn guideline of care: Antibiotics'
+  ideas:
+  - idea: Sensitization on first dose of antibiotics within the golden hour
+    rationale: Provide ongoing education and sensitization regarding the importance of timely administration of antibiotics
+      especially the first dose of antibiotics within the golden hour
+    measure: Percentage of eligible babies first dose of antibiotics provided with the golden hour
+    resources:
+    - 'Newborn guideline of care: Antibiotics'
+  - idea: Posting Flow charts to assist management of sepsis
+    rationale: A clinical algorithm flow chart will be prepared based on the SOP to assist management of sepsis. These charts
+      will be placed in prominent positions in the NBU to serve as quick references for clinicians. Some additional visual
+      reminders related to infection prevention practice, hand washing and waste management will be also developed and displayed
+      in prominent positions.
+    measure: Sepsis management flow chart posted on the wall (Yes/No)
+  - idea: Parenteral administration of Broad-Spectrum Antibiotics
+    rationale: After ‘Initial Management and Immediate Resuscitation'; broad spectrum antibiotics must be administered parenterally
+      immediately. Parenteral Ampicillin (50 mg/kg body weight; 8 hourly) and Gentamicin (5mg/kg body weight for neonates
+      and 7.5 mg/kg body weight for post neonates, once daily) combination will be the first line antibiotics and parenteral
+      Ceftriaxone will be the second line antibiotics. In case of proven sepsis, the broad-spectrum antibiotics will be continued
+      for 7-10 days. In case of early discharge due to request from the care takers, oral antibiotics can be recommended after
+      48 hours of admission (if there is no other complication).
+    measure: Percentage newborn with infection broad spectrum antibiotics initiated
+  - idea: Task shifting
+    rationale: Task shifting in the NBU allowed the on-duty nurses to conduct ‘Fast Assessment', ‘Initial Management and Immediate
+      Resuscitation' and ‘Parenteral administration of Broad-Spectrum Antibiotics' immediately with assent from the on-call
+      physician.
+    measure: Task shifting conducted (Yes/No)
+  - idea: Antibiotic time out
+    rationale: Establish routine "antibiotic time out" at 48h (and no later than 72h) after negative cultures result are obtained
+    measure: Percentage antibiotics discontinued for newborns with negative culture result at 48h
+- id: gaps-in-follow-up-of-newborns
+  title: Gaps in follow up of newborns with infections
+  ideas:
+  - idea: Improve vital sign monitoring in newborn unit
+    rationale: Ensure accurate and consistent monitoring of vital signs-temperature, heart rate, respiratory rate, and oxygen
+      saturation-for early detection and timely intervention. This includes standardizing protocols, training staff, maintaining
+      equipment, and implementing a system for documenting and reviewing data. Improved monitoring enhances neonatal health
+      tracking, enabling prompt responses and better outcomes.
+    measure: Percentage of newborns all vital sign recorded as per the protocol
+- id: family-engagement
+  title: Gaps in maternal and family engagement
+  category: Infection care
+  resources:
+  - Danger signs in newborns
+  ideas:
+  - idea: Involve caregivers in care using danger signs tracking sheet
+    rationale: The initiative introduces a neonatal danger sign tracking sheet for caregivers to observe and report critical
+      signs indicating worsening conditions. The sheet lists danger signs such as feeding issues, convulsions, fast breathing,
+      chest indrawing, abnormal temperatures, yellow soles, poor movement, and local infections. Caregivers will be trained
+      to use the sheet effectively, enabling them to actively support their newborn's care.
+    measure: Number of mothers /caregivers track danger sign using sheet
+    resources:
+    - Danger signs in newborns
+  - idea: Use an "Expert Mom" role model to provide support to other mothers for breastfeeding, KMC, and observing for danger
+      signs
+    rationale: The "Expert Mom" is a mother who has successfully navigated challenges related to breastfeeding, Kangaroo Mother
+      Care (KMC), and recognizing danger signs in newborns. She will serve as a mentor and support figure for other mothers
+      in the unit. The "Expert Mom" will provide practical guidance and emotional support to new mothers, sharing her experiences
+      and offering tips on effective breastfeeding techniques, the benefits and proper practice of KMC, and how to observe
+      and respond to critical danger signs in their newborns. By having a peer role model, mothers can feel more comfortable
+      and confident in their care practices, knowing they have someone relatable to turn to with questions or concerns.
+    measure: Number of mothers educated by "expert mom"
+  - idea: Task shifting to mothers for ensuring on-time and adequate amount feeding for newborns in NBU after 3 days support
+      by NBU staff
+    rationale: This intervention empowers mothers in the Neonatal Care Unit (NBU) by transitioning feeding responsibilities
+      to them after three days of guidance from NBU staff. During this period, mothers receive education on feeding techniques,
+      hunger cues, and the importance of timely and adequate feeding, building confidence and skills under supervision. Afterward,
+      mothers take on feeding independently, with staff providing ongoing support as needed, ensuring consistent and adequate
+      nourishment for their newborns while fostering maternal independence.
+    measure: Percentage of mothers task shifting conducted on newborn feeding
+- id: sepsis-audit
+  title: Clinical audit on sepsis not conducted
+  category: Infection care
+  ideas:
+  - idea: Conduct monthly clinical audits and provide feedback based on the findings from the audit
+    rationale: Conduct clinical audit weekly/bi-weekly using checklist to identify gap in identifying and managing sepsis
+      and provide appropriate feedback for staff working in NBU based on the findings
+    measure: Percentage of clinical audit conducted as per the plan
+  - idea: Multidisciplinary sepsis review Huddles.
+    rationale: Multidisciplinary sepsis review meetings bring together healthcare professionals to review recent sepsis cases,
+      discuss clinical data, treatment outcomes, and challenges, and identify areas for improvement. These sessions focus
+      on refining protocols, enhancing communication, and improving patient care through actionable recommendations.
+    measure: Percentage of Multidisciplinary sepsis review Huddles conducted as per the plan

@@ -1,0 +1,381 @@
+id: hypothermia
+name: Hypothermia
+short: Hypothermia
+gaps:
+- id: delivery-room
+  title: Delivery room is not warm
+  gap_type: Care quality
+  ideas:
+  - idea: Utilize a non-electric infant warmer that supports KMC (example warmilu)
+    rationale: Ensures stability, supports KMC, and is cost-effective
+    measure: Number of non-electric infant warmers available on the ward Number of newborns that used non-electric infant
+      warmers
+  - idea: Use of servo-heater and cardboard infant-chamber
+    rationale: Provides a controlled environment to mimic incubator and provide insulation
+    measure: Number of servo-heater and chambers available on the ward Number of newborns that used servo-heaters and chambers
+  - idea: Use of conductive thermal mattress instead of swaddling with blankets and towels
+    rationale: Minimize risk of uneven distribution of heat, maintains optimal temperature
+    measure: Number of newborns that used conductive thermal mattresses
+  - idea: Keep ward doors and windows closed
+    rationale: Ensuring doors and windows remain closed prevents the passive loss of heat from the unit
+    measure: Nursery door closed (Yes/No) Nursery windows closed (Yes/No)
+  - idea: Training on implementation of warmer
+    rationale: Allows staff to more effectively utilize warmers
+    measure: Number of warmer trainings
+  - idea: Measure room temperature four time per day (Morning, mid-day, night and mid night) and manage accordingly
+    rationale: Frequent monitoring ensures timely identification of temperature deviations, allowing for immediate corrective
+      actions such as adjusting room heating, closing windows, or using additional warming devices to maintain an optimal
+      temperature (≥25°C).
+    measure: Percentage of scheduled temperature checks completed per day in the NBU and delivery ward.
+  - idea: Prepare and use checklist for delivery room preparation (Close open windows and doors, turn on radiant warmer and
+      room warmer before delivery)
+    rationale: Since newborns are highly vulnerable to heat loss immediately after birth, a structured checklist helps healthcare
+      providers standardize best practices, reducing variability and improving adherence to essential warming measures. The
+      checklist may include closing open windows and doors minimizes cold drafts, turning on radiant warmers and room warmers
+      before delivery
+    measure: Percentage of deliveries conducted in a room where all checklist items for thermal protection were completed
+      before birth
+- id: not-dried
+  title: Babies are not being dried immediately
+  gap_type: Care quality
+  ideas:
+  - idea: Put Helping Babies Breathe poster on the delivery ward wall
+    rationale: Placing a Helping Babies Breathe (HBB) poster on the delivery ward wall serves as a visual reminder for healthcare
+      providers to follow essential steps in newborn resuscitation and hypothermia prevention. The poster reinforces key practices
+      such as immediate drying, skin-to-skin contact, and proper thermal management, ensuring that birth attendants consistently
+      implement lifesaving interventions.
+    measure: HBB poster posted on the wall of delivery ward (Yes/No)
+    resources:
+    - Helping Babies Breathe poster
+    - OSCE template
+  - idea: Include two towels in the delivery set pack for immediate drying
+    rationale: At birth, babies are wet and lose heat rapidly through evaporation, especially in low-resource settings or
+      cold environments. Using one towel to quickly dry the newborn and another to wrap and provide warmth helps minimize
+      heat loss and maintain body temperature. This simple, cost-effective intervention supports the thermal protection of
+      newborns, reducing the risk of cold stress and related complications
+    measure: Percentage of delivery conducted using two towels for immediate drying
+  - idea: Clinical mentorship using OSCE (objectively structured clinical examination)
+    rationale: Clinical mentorship using Objective Structured Clinical Examination (OSCE) is an effective approach to strengthening
+      healthcare providers' skills in preventing neonatal hypothermia. OSCE offers a structured, hands-on assessment that
+      ensures providers can correctly perform essential tasks, such as immediate drying, skin-to-skin care, proper wrapping,
+      and monitoring newborn temperature. This method enhances competency through realistic simulations, immediate feedback,
+      and standardized evaluation, ensuring consistency in neonatal thermal care practices.
+    measure: Number of staff received clinical mentorship and skill evaluation using OSCE
+- id: skin-to-skin
+  title: Skin-to-skin contact is not occurring routinely
+  gap_type: Care quality
+  ideas:
+  - idea: Encourage skin-to-skin contact immediately (within 30 minutes ideal, or 24 hours) after delivery between naked neonate
+      on mother's chest and continue for 2 hours
+    rationale: Very early KMC shown to decrease hypothermia, improve breastfeeding, decrease sepsis, and decrease morbidity
+    measure: Percentage of eligible neonates that received KMC within 24 hours (or within 30 minutes)
+    resources:
+    - KMC clinical guidelines
+  - idea: Provided coaching for mothers on KMC for a stretch of 1 hour duration on one day. Then increase stretch by 1 hour
+      each day for the following 2 days until mother is comfortable on her own
+    rationale: Allows mother to gradually become more confident with long durations of KMC
+    measure: Modified procedures of education sessions (Yes/No)
+  - idea: Incorporate KMC training, including early initiation of breastfeeding, into education about danger signs to ensure
+      timely intervention
+    rationale: Empower mothers on how to recognize critical issues such as apnea, cyanosis, and decreased activity
+    measure: Modified procedures of education sessions (Yes/No)
+- id: breastfeeding
+  title: Breastfeeding is not initiated early
+  gap_type: Care quality
+  ideas:
+  - idea: Demonstrate appropriate breast-feeding positioning and attachment using mannequin
+    rationale: Helps healthcare providers and mothers learn the correct techniques in a controlled environment before practicing
+      on a real baby.
+    measure: Number of mothers trained on breast-feeding positioning and attachment using mannequin
+    resources:
+    - Videos on appropriate breastfeeding positioning
+  - idea: Develop and use counseling checklist that includes breast feeding good practices and importance
+    rationale: It helps healthcare providers deliver consistent, evidence-based information on proper breastfeeding techniques,
+      positioning, and attachment, promoting optimal infant nutrition and health.
+    measure: Breast feeding counseling checklist develop and used (Yes/No) Percentage of mothers that have a documented breastfeeding
+      counseling checklist completed
+  - idea: Monitor feeding amount and frequency with vital signs
+    rationale: Monitoring feeding amount and frequency alongside vital signs is essential for preventing hypothermia in newborns,
+      as adequate nutrition supports thermoregulation and overall stability. Frequent feeding provides the necessary energy
+      to generate body heat, while tracking vital signs-such as temperature, heart rate, and respiratory rate-helps detect
+      early signs of cold stress.
+    measure: Percentage of newborn feeding amount and frequency monitored/ documented
+- id: weighing-bathing
+  title: Newborn weighing scale is not warm, and bathing is not delayed
+  gap_type: Care quality
+  ideas:
+  - idea: Delay weighing the baby until one hour of life for the baby if it not necessary for immediate action
+    rationale: Newborns experience rapid heat loss after delivery, particularly when placed on a cold weighing scale. Delaying
+      weighing the baby until one hour after birth, unless immediate action is required, helps prevent neonatal hypothermia
+      by reducing unnecessary exposure to cold environment. This approach aligns with the golden hour principles, ensuring
+      the newborn remains warm and stable before any routine procedures.
+    measure: Percentage of newborns weighed after one hour of birth unless medically indicated for earlier weighing.
+  - idea: Prewarm clothing before weighing
+    rationale: By warming the clothes, the newborn won't become cold during the time they're weighed
+    measure: Percentage of times clothing was prewarmed prior to weighing the newborn
+  - idea: Put weighing scale near the radiant warmer
+    rationale: Since newborns are highly susceptible to rapid temperature drops, unnecessary movement to distant weighing
+      stations increases exposure to cold air and surfaces. By keeping the scale close to the radiant warmer, the newborn
+      remains in a warm environment and body weight measured by warm scale, ensuring thermal stability and reducing the risk
+      of hypothermia.
+    measure: Percentage of newborns weighed within close proximity to a functioning radiant warmer.
+  - idea: Cover the weighing scale with pre-warmed towel before weighing the baby
+    rationale: A pre-warmed towel acts as a protective barrier, reducing the risk of temperature drop due to exposure of cold
+      weighing scale and ensuring that the infant remains warm and stable during the weighing process.
+    measure: Percentage of newborns weighed on a scale covered with a pre-warmed towel
+  - idea: Delayed bathing at least 24 hours after birth
+    rationale: Delaying bathing decreases the rapid loss of heat that newborn can experience
+    measure: Percentage of newborn baths that occurred at least 24 hours after birth
+  - idea: Using sponging with tepid water to bath children
+    rationale: Using tepid water and sponges should prevent the rapid heat loss that newborns would experience if bathed in
+      cool water
+    measure: Percentage of baths that use sponges and tepid water
+- id: clothing
+  title: Newborns are not dressed in appropriate clothing
+  gap_type: Care quality
+  ideas:
+  - idea: Provide heat-resistant polyethylene plastic bag and plastic hat (as opposed to cotton hat)
+    rationale: Plastic bag and hat demonstrated to be more effective than cotton to prevent hypothermia; reduced risk of hyperthermia
+    measure: Post-delivery procedures are modified to include polyethylene covers (Yes/No) Number of newborns wrapped in heat-resistant
+      polyethylene plastic bag and hat
+    resources:
+    - Warm chain poster
+    - Quality of care tool
+  - idea: Use chitenje as a wrap alternative for newborns
+    rationale: Using commonly available fabrics as newborn wraps decreases financial burden and shows mothers how they can
+      continue to wrap newborns after discharge
+    measure: Number of times chitenje were used as newborn wraps
+  - idea: Provide training to newborn staff on the proper method for wrapping newborns in blankets
+    rationale: Training on proper wrapping techniques will increase staff knowledge and confidence with performing the skill
+    measure: Number of staff who received the wrapping training
+  - idea: Pre warm newborn clothes including socks, hat and drying towels before conducting the delivery using radiant warmer
+      and use the clothes to cover newborn
+    rationale: immediate use of warm clothing helps maintain newborn body temperature and reduces the risk of cold stress.
+      Covering the newborn with pre-warmed clothes ensures continuous thermal protection, promoting stable vital signs and
+      reducing complications related to hypothermia.
+    measure: Percentage of newborns covered with pre-warmed clothes immediately after birth.
+  - idea: Provide counseling for pregnant women during ANC on birth preparedness and complication readiness including preparing
+      appropriate clothes like cotton clothes, hat, socks, flannel …
+    rationale: Newborns lose heat rapidly after birth, and inadequate clothing increases the risk of hypothermia, which can
+      lead to severe complications. Educating mothers about the importance of dressing their babies in warm, breathable fabrics
+      like cotton clothes, hats, socks, and flannel ensures that they are well-prepared to maintain their newborn's body temperature.
+      Integrating this counseling into ANC visits promotes early awareness and readiness, improving neonatal outcomes.
+    measure: Percentage of pregnant women counseled during ANC on appropriate newborn clothing and thermal care.
+  - idea: Demonstrate appropriate newborn wrapping using mannequin for the mothers
+    rationale: Proper wrapping ensures that the newborn's head, feet, and body are well covered while allowing skin-to-skin
+      contact when needed. Teaching mothers through hands-on demonstration increases their confidence and ensures they consistently
+      apply the technique at home and in the hospital. This practice is particularly important for preterm and low-birth-weight
+      infants who are more susceptible to cold stress.
+    measure: Percentage of mothers who correctly demonstrate newborn wrapping after training
+- id: transport
+  title: Warm transport is not maintained
+  gap_type: Care quality
+  ideas:
+  - idea: Utilize a portable infant warmer for transportation
+    rationale: Ensure neonate remains warm during transport
+    measure: Number of times a portable infant warmer was used post-delivery
+  - idea: Assign an individual to ensure the batteries for the incubators are charged, and that the incubator is turned on
+      thirty minutes before delivery
+    rationale: Ensure portable infant warmer is available for use at the time of need
+    measure: Percentage of shifts where a staff member was designate to ensure incubator is charged and available, ready for
+      use
+  - idea: Wrap all newborns and place a hat on them before transfer to another unit
+    rationale: Ensuring the newborns are wrapped prior to transport will prevent them from experiencing a decrease in temperature
+      even if the transport is colder than the units
+    measure: Percentage of newborns that are wrapped and have a hat before transport
+  - idea: Use plastic bag during transportation as recommended per national guidelines or another standard
+    rationale: Using a plastic bag during neonatal transportation is an effective and evidence-based intervention to prevent
+      hypothermia, particularly for preterm and low-birth-weight infants who are highly susceptible to heat loss. Wrapping
+      the newborn in a sterile plastic bag immediately after birth helps create a warm microenvironment by reducing evaporative
+      and convective heat loss.
+    measure: Percentage of newborns transported using a plastic bag to prevent heat loss.
+  - idea: Take the newborn's temperature prior to transfer to another unit
+    rationale: Taking the temperature before transfer ensures the baby is ready to be moved and provides a baseline that can
+      be compared after the newborn is in the new unit
+    measure: Percentage of newborns that had their temperature taken before transport
+  - idea: Transport the newborn with the mother in a Kangaroo Mother Care (KMC) position with an accompanying healthcare provider
+    rationale: Transporting the newborn with the mother in a KMC position is a proven method to prevent hypothermia by ensuring
+      continuous skin-to-skin contact, implementing this practice during transport within the facility ensures that the newborn
+      remains warm and stable, particularly in resource-limited settings where external warming devices may not always be
+      available. The accompanying healthcare provider can provide ongoing support, such as managing CPAP and oxygen while
+      the newborn is in the KMC position.
+    measure: Percentage of newborns transported within the facility using the KMC position.
+  - idea: Use a healthcare provider to carry the newborn, who is wrapped in appropriate clothing, holding the infant close
+      to their chest, if a mother is surrogate is not available
+    rationale: Carrying the newborn close to the healthcare provider's chest allows the staff to share body warmth with the
+      newborn and prevent hypothermia. Additionally, staff know the location of the newborn unit and can transport the newborn
+      faster than family members if they are unfamiliar with the facility.
+    measure: Percentage of newborns transported in the arms of a healthcare provider and appropriately wrapped in warm clothing
+      or wraps
+  - idea: Practice zero separation between the mother and newborn
+    rationale: Practicing zero separation ensures continuous skin-to-skin contact between the newborn and mother which helps
+      to regulate the newborn's temperature
+    measure: Percentage of mothers and newborns that practiced zero separation
+  - idea: Rewarding staff who maintain the warm chain
+    rationale: This reinforces positive behaviors, motivates continued adherence, and encourages other staff to prioritize
+      maintaining the warm chain
+    measure: Number of staff who have been rewarded/acknowledged for maintain the warm chain
+  - idea: Stabilization of the baby in the labor ward prior to transferring to the newborn unit
+    rationale: Stabilizing the newborn's temperature prior to movement reduces the risk of heat loss during transfer to the
+      newborn unit
+    measure: Percentage of newborns that were stabilized in the labor ward, prior to transfer
+- id: assessment-space
+  title: Physical assessment and/or resuscitation space is not warm
+  gap_type: Care quality
+  ideas:
+  - idea: Proactively Warm the environment where physical examination will be conducted
+    rationale: Ensuring a warm room minimizes heat loss during undressing and examination, reducing the risk of cold stress,
+      which can lead to hypoglycemia, respiratory distress, and increased morbidity. Simple measures such as closing windows,
+      using room heaters, and pre-warming examination tables help maintain an optimal thermal environment. By integrating
+      this practice into routine newborn care, healthcare providers can significantly improve neonatal outcomes and promote
+      survival.
+    measure: Percentage of physical examinations conducted in a room with an ambient temperature of ≥25°C.
+  - idea: Consistent practice of Warming physician/health professionals' hand before examination
+    rationale: Cold hands can cause heat loss through conduction, leading to a drop in the newborn's body temperature, increasing
+      the risk of hypoglycemia, respiratory distress, and poor perfusion. By ensuring hands are warmed-either by rubbing them
+      together, using warm water, or employing a heat source-providers create a more thermally stable environment for the
+      baby. This simple yet effective practice enhances newborn comfort and supports thermal regulation.
+    measure: Percentage of healthcare providers who warm their hands before newborn examinations
+  - idea: Proactively warm physical examination assessment tools (stethoscope, thermometer, etc.)
+    rationale: Since newborns have thin skin and a high susceptibility to temperature fluctuations, contact with cold surfaces
+      can trigger vasoconstriction, increasing the risk of hypothermia. Warming these tools before use ensures a gentle and
+      safe examination, maintaining the infant's thermal stability and promoting better physiological outcomes.
+    measure: Percentage of newborn assessments conducted using pre-warmed examination tools
+  - idea: Delay unwrapping of the newborn during admission to the newborn unit
+    rationale: Delaying unwrapping of the newborn during admission prevents heat loss by keeping the baby warm until the physical
+      space can be warmed or a radiant warmer is set up
+    measure: Percentage of admissions who received delayed unwrapping
+- id: caregiver-knowledge
+  title: Caregivers lack knowledge and comfort with maintaining the warm chain
+  gap_type: Care quality
+  ideas:
+  - idea: Provide health education during antenatal visits to mothers on ways to be prepared for facility delivery
+    rationale: By providing this information to mothers during antenatal visits this will increase the likelihood the mothers
+      bring the right kind of clothes for themselves and their babies and increase their knowledge of activities to participate
+      in, like KMC
+    measure: Number of health education sessions targeting ANC mothers
+    resources:
+    - Parental counseling resources
+  - idea: Provide education sessions on the importance changing wet clothes after feeding and frequently changing diapers
+    rationale: Educational sessions will increase parental knowledge and increase the likelihood that they will perform these
+      activities
+    measure: Number of sessions provided to parents surrounding hypothermia prevention
+  - idea: Use a demonstration kit during antenatal clinic education sessions that contains the right delivery clothing and
+      inappropriate delivery clothing so mothers can feel the difference
+    rationale: Using a demonstration kit with appropriate and inappropriate delivery clothing during antenatal education sessions
+      allows mothers to physically feel the difference in clothing, enhancing their understanding and encouraging their select
+      of clothing that is appropriate for the newborn and decreases the newborn's hypothermia risk.
+    measure: Delivery kit with appropriate clothing available for antenatal education sessions (Yes/No)
+  - idea: Inform guardians to place extra nappies at the baby's bedside
+    rationale: This ensures parents are aware of the importance of keeping their baby dry and warm, and keeps the nappies
+      nearby so they can change the newborn in a timely manner if they need to
+    measure: Percentage of newborn beds with extra nappies located next to it
+- id: staff-knowledge
+  title: Staff lack knowledge and comfort with maintaining the warm chain
+  gap_type: Care quality
+  ideas:
+  - idea: Provide routine education for clinicians on dangers of hypothermia, consistent supply of warm linen, placed thermometer
+      in labor room, placed radiant warmer for newborns in main operating theater, using transport incubators, and keeping
+      transport incubator batteries charged
+    rationale: Allows staff to more effectively prevent hypothermia and emphasizes importance of treatment
+    measure: Training includes greater focus on standard operating procedures for hypothermia (Yes/No) Number of clinicians
+      who received the training
+    resources:
+    - Checklists for hypothermia care
+    - Quality of care tool
+    - Helping Babies Breathe
+    - Essential Care for Every Baby
+    - Warm chain poster
+  - idea: Educate students on dangers of hypothermia, ways to maintain the warm chain, and importance of documentation
+    rationale: Training students ensures they have the same knowledge of staff and that they perform the same level of care
+      during their rotations
+    measure: Percentage of students that received this education
+  - idea: Implement a checklist to for hypothermia care including setting ambient temperature, quickly drying infant after
+      birth, applying pre-warmed hat on the head, weighing after being placed in a blanket, using pre-heated mattresses, and
+      planning training and assessments for nurses on temperature measurement
+    rationale: Standardize hypothermia care to ensure all measures are taken
+    measure: Standardized checklist for staff developed (Yes/No)
+  - idea: Post standards of practice (SOPs) throughout the newborn ward
+    rationale: Making the SOPs readily available ensures staff have the resources necessary to track their own care quality
+      and answer questions they may have about hypothermia prevention
+    measure: SOPs are visible in the ward (Yes/No)
+  - idea: Implementing training courses from Helping Babies Breathe and Essential Care for Every Baby
+    rationale: Ensure staff have standardized and high-quality information on hypothermia care
+    measure: Number of sessions for Helping Babies Breathe and Essential Care for Every Baby that occurred
+  - idea: Perform spot checks/Audit clinician procedures (example Completely drying and covering the baby)
+    rationale: Auditing clinician care ensures staff are performing the needed tasks and identifies areas for continuing education
+      if necessary
+    measure: Number of clinical audits occurring
+  - idea: Use warm chain champions
+    rationale: Champions can act as early adopters and motivators, encouraging staff to adopt hypothermia prevention techniques
+      and offering guidance on its implementation in the ward
+    measure: Number of champions identified and trained
+- id: temp-monitoring
+  title: Newborn temperature is not routinely monitored
+  gap_type: Care quality
+  ideas:
+  - idea: Monitor temperature using a device such as a bracelet to ensure thermoregulation
+    rationale: Ensure optimal temperature ranges are achieved
+    measure: Percentage of newborns that had a temperature monitoring device
+- id: infrastructure-risk
+  title: Infrastructural features increase hypothermia risk
+  gap_type: Care quality
+  ideas:
+  - idea: Create mother-newborn care unit including space and equipment to keep mothers present while their newborn was being
+      cared for
+    rationale: Facilitate KMC by providing a designated area and greater involvement by parent in care
+    measure: Restructure mother-newborn unit (Yes/No)
+  - idea: Procure additional thermometers to be used in the newborn wards
+    rationale: Having adequate thermometers will allow staff to frequently check room and newborn temperatures
+    measure: Number of thermometers ordered
+  - idea: Procure additional heaters to keep in the labor ward
+    rationale: Having adequate heaters in the labor ward will help staff maintain a warm temperature in the ward
+    measure: Number of heaters purchased
+  - idea: Procure additional radiant warmers
+    rationale: Having adequate radiant warmers will allow staff to keep more newborns in warmers
+    measure: Number of radiant warmers purchased
+  - idea: Centralize the air conditioning (AC) and heating system at the facility
+    rationale: Using a centralized system will allow the facility to regulate the temperature in the labor and newborn wards
+    measure: AC and heating system centralized (Yes/No)
+  - idea: Include clothes/wraps in delivery packs
+    rationale: Including material for newborn wrapping in the delivery kit ensures there will be dry wraps available for the
+      newborn
+    measure: Delivery kits include dry clothes/wraps (Yes/No)
+  - idea: Monitor the use of radiant warmers
+    rationale: Monitoring radiant warmer use helps staff to determine if they are taking advantage of the resources available
+      to them
+    measure: Percentage of available radiant warmers in use
+  - idea: Perform planned preventative (PPM) maintenance and refurbishment of warming devices (radiant warmers, heaters etc.)
+    rationale: Performing PPM ensures devices remain functional and are available for use when needed
+    measure: Number of times PPM occurred
+  - idea: Repair the broken door in theater and labor ward
+    rationale: Broken doors and windows can allow cool air to enter the labor ward which can decrease the newborn's temperature
+    measure: Broken door(s) fixed (Yes/No)
+- id: documentation
+  title: Documentation gaps
+  gap_type: Data quality
+  ideas:
+  - idea: Develop a room temperature monitoring chart and assign someone to monitor it
+    rationale: Having a chart to record room temperature will allow staff to monitor temperature trends and ensure they have
+      maintained an adequate temperature
+    measure: Chart developed (Yes/No)
+    resources:
+    - QI Meeting Minutes Template
+  - idea: Audit documentation (room temperature, and newborn vitals)
+    rationale: Monitoring documentation quality ensures individuals are following the change ideas and improving their reporting
+    measure: Number of documentation audits
+  - idea: Perform monthly data audits during ward improvement meetings and develop action plans
+    rationale: Performing data audits allows facilities to monitor progress and track changes in hypothermia prevention
+    measure: Number of data audits that occurred
+  - idea: Analyze causes of failure of QI projects
+    rationale: Evaluating the success of change ideas helps facilities identify which change ideas to continue and which to
+      stop
+    measure: QI project audit occurred (Yes/No)
+- id: additional
+  title: Additional interventions to prevent hypothermia
+  gap_type: Care quality
+  ideas:
+  - idea: Massage neonates three times a day for 15 minutes on face and scalp after proper hand-washing
+    rationale: Demonstrated by several studies to reduce hypothermia, facilitated by use of virgin coconut oil which could
+      be culturally aligned
+    measure: Percentage of newborns that received a massage
