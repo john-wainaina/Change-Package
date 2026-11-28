@@ -85,6 +85,7 @@
   //   module → step 3 active  |  gap → step 4  |  resources → step 5
   var JOURNEY_SHORT=["Check your data","List causes","Pick the gap","Choose ideas","Get started","Track progress"];
   var journeyExpanded=false;
+  var UMBRELLA_LABEL="Common causes of low coverage";
 
   function journeyStripHTML(activeStep){
     var chips="";
@@ -270,11 +271,14 @@
     html+='</div>';
 
     // Build filter chips for gap_type or IPC categories
-    var types=[...new Set(mod.gaps.map(function(g){ return g.gap_type||g.category||"General"; }))].filter(Boolean);
+    // Care quality / data quality grouping removed: all gaps sit under one umbrella label.
+    // Only modules with their own sub-categories (IPC) keep a filter.
+    var types=[...new Set(mod.gaps.map(function(g){ return g.category; }))].filter(Boolean);
     var hasFilter=types.length>1;
+    html+='<div class="section-label">'+UMBRELLA_LABEL+'</div>';
     if(hasFilter){
       html+='<div class="filter-bar" id="filterBar">';
-      html+='<button class="filter-chip active" data-filter="all">All</button>';
+      html+='<button class="filter-chip active" data-filter="all">Show every cause</button>';
       types.forEach(function(t){
         html+='<button class="filter-chip" data-filter="'+esc(t)+'">'+esc(t)+'</button>';
       });
@@ -283,9 +287,9 @@
 
     html+='<div class="gap-card-grid" id="gapCardGrid">';
     mod.gaps.forEach(function(g){
-      var typeLabel=g.gap_type||g.category||"General";
+      var typeLabel=g.category||"";
       html+='<div class="gap-card" data-mod="'+mod.id+'" data-gap="'+g.id+'" data-type="'+esc(typeLabel)+'">';
-      html+='<div class="gc-label">'+esc(typeLabel)+'</div>';
+      if(typeLabel) html+='<div class="gc-label">'+esc(typeLabel)+'</div>';
       html+='<h4>'+esc(g.title)+'</h4>';
       html+='<div class="gc-count">'+g.ideas.length+' change idea'+(g.ideas.length===1?'':'s')+'</div>';
       html+='</div>';
@@ -323,7 +327,7 @@
 
   // ───── GAP DETAIL ─────
   function renderGap(mod,g){
-    var typeLabel=g.gap_type||g.category||"";
+    var typeLabel=g.category||"";
     var html=journeyStripHTML(4);
     html+='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>';
     html+='<a href="#/'+encodeURIComponent(mod.id)+'" data-nav-mod>'+esc(mod.name)+'</a><span class="sep">&#9656;</span>'+esc(g.title)+'</div>';
@@ -381,9 +385,7 @@
         if(!wasOpen){ item.classList.add("open"); updateBtnText(item); }
       });
     });
-    // Open first by default
-    var first=contentEl.querySelector(".idea-item");
-    if(first){ first.classList.add("open"); updateBtnText(first); }
+    // All change ideas start closed so no single idea looks like the recommended one.
 
     // Copy link
     document.getElementById("copyLinkBtn").addEventListener("click",function(){
@@ -401,7 +403,7 @@
     var html=journeyStripHTML(5);
     html+='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>Additional Resources</div>';
     html+='<h2 class="res-title">Additional Resources</h2>';
-    html+='<p class="res-intro">Supporting tools included in the NEST360 Change Package for facilitation of QI meetings and clinical skill assessment.</p>';
+    html+='<p class="res-intro">Supporting tools included in the NEST360 Change Package for facilitation of Quality Improvement (QI) meetings and clinical skill assessment.</p>';
     ADD_RESOURCES.forEach(function(r){
       html+='<div class="res-card">';
       html+='<h3>'+esc(r.title)+'</h3>';
