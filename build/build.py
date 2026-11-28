@@ -31,7 +31,7 @@ REQUIRED_MODULE_KEYS = {"id", "name", "short", "gaps"}
 REQUIRED_GAP_KEYS = {"id", "title", "ideas"}
 REQUIRED_IDEA_KEYS = {"idea", "rationale", "measure"}
 
-MODULE_ORDER = ["cpap", "kmc", "hypothermia", "phototherapy", "ipc"]
+MODULE_ORDER = ["cpap", "kmc", "hypothermia", "phototherapy", "ipc", "oxygen", "breastfeeding"]
 
 
 # ── Acronym expansion ────────────────────────────────────────────────────────
@@ -63,6 +63,9 @@ ACRONYM_GROUPS = [
     [("AC", "Air Conditioning (AC)")],
     [("CRP", "C-reactive protein (CRP)")],
     [("IP", "Infection Prevention (IP)")],
+    [("SpO₂", "Oxygen saturation (SpO₂)"), ("SpO2", "Oxygen saturation (SpO2)"), ("SPO2", "Oxygen saturation (SpO2)")],
+    [("FiO₂", "Fraction of inspired oxygen (FiO₂)"), ("FiO2", "Fraction of inspired oxygen (FiO2)")],
+    [("VLBW", "very low birth weight (VLBW)")],
 ]
 _SKIP_KEYS = {"id"}
 

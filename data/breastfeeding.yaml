@@ -1,0 +1,335 @@
+id: breastfeeding
+name: Breastfeeding
+short: Breastfeeding
+gaps:
+- id: caregivers-lack-adequate-knowledge-and-comfort
+  title: Caregivers lack adequate knowledge and comfort with breastfeeding.
+  category: All newborns
+  ideas:
+  - idea: Provide standardized breastfeeding counselling during every ANC visit and early postnatal care for pregnant and
+      postpartum women
+    rationale: Repeated counselling sessions with pregnant and postpartum women at every available opportunity help build
+      breastfeeding confidence, strengthen preparedness, and promote early initiation of breastfeeding.
+    measure: '% of pregnant and postpartum women receiving breastfeeding counselling during ANC or early postnatal care'
+    resources:
+    - 'Guideline: counselling of women to improve breastfeeding practices'
+    - Implementation guidance on counselling women to improve breastfeeding practices
+    - Breastfeeding resources
+  - idea: Provide breastfeeding pamphlets or teaching materials for the mother during every ANC visit and postnatal care
+    rationale: For mothers who are able to read, providing breastfeeding pamphlets and educational materials can enhance their
+      knowledge, build confidence, and prepare them to initiate breastfeeding early.
+    measure: '% of pregnant and postpartum women provided with breastfeeding pamphlets or educational materials during ANC
+      or early postnatal care'
+    resources:
+    - Off to the best start leaflet - Baby Friendly Initiative
+    - Breastfeeding Your Small Baby video for mothers
+  - idea: Integrate routine assessment and support for breast milk expression, breastfeeding positioning, latching, and lactation
+      into routine ward rounds using a standardized observation checklist.
+    rationale: Continuous assessment and support for breast milk expression, breastfeeding positioning, latching, and lactation
+      improves breast milk production and early initiation of exclusive breastfeeding.
+    measure: '% of ward rounds conducted with integrated assessment and support for breastfeeding positioning, latching, and
+      lactation using checklist.'
+    resources:
+    - Breastfeeding Assessment Tools - Baby Friendly Initiative
+    - Assessment of breastmilk expression checklist - Baby Friendly Initiative
+    - Breastfeeding the Small Baby video for Healthcare providers
+    - A Small Baby’s Feeding Journey for healthcare providers
+    - Positioning and attachment video - Baby Friendly Initiative
+    - Ineffective attachment video - Baby Friendly Initiative
+  - idea: Integrate maternal confidence and skills assessment and hands-on breastfeeding skill demonstration within discharge
+      preparation activities.
+    rationale: Competency assessment and gap-filling skill demonstration during discharge preparation will ensure continuous
+      adequate breast milk feeding and prevent readmission of newborns
+    measure: Percentage of discharged newborn mothers assessed for breastfeeding confidence and skill
+    resources:
+    - Breastfeeding Assessment Tools - Baby Friendly Initiative
+    - Breastfeeding resources
+    - Assessment of breastmilk expression checklist - Baby Friendly Initiative
+    - The Infant Feeding Patient Exit Survey_ WHO
+- id: staff-lack-knowledge-and-comfort-to
+  title: Staff lack knowledge and comfort to support breastfeeding
+  category: All newborns
+  ideas:
+  - idea: Competency-based breastfeeding training for all cadres (midwives, nurses, doctors, nutritionists, and healthcare
+      assistants involved in maternal/newborn care).
+    rationale: Competency-based breastfeeding training for all cadres helps to ensure all healthcare cadres have the knowledge
+      and practical skills to provide consistent, timely, and appropriate breastfeeding support, promote early breastfeeding
+      initiation, address breastfeeding challenges, and improve newborn feeding outcomes.
+    measure: '% staff received Competency-based breastfeeding training'
+    resources:
+    - 'Breastfeeding counselling : a training course'
+    - 'Competency verification toolkit: Ensuring competency of direct care providers to implement the Baby-Friendly Hospital
+      Initiative'
+    - 'Baby-friendly Hospital Initiative training course for maternity staff: customisation Guide'
+  - idea: Assign a Breastfeeding Champion on every shift.
+    rationale: Assign a Breastfeeding Champion will help to ensure continuous breastfeeding support, provide timely guidance
+      to mothers, address breastfeeding challenges early, and promote consistent breastfeeding practices across all shifts.
+      Champions provide peer-to-peer mentorship for improving adherence to breastfeeding good practices
+    measure: '% of shifts with assigned Breastfeeding champion'
+  - idea: Introduce colour-coded bedside breastfeeding target and feeding schedule reminder cards to guide mothers and healthcare
+      providers on individualized feeding goals and timely feeding practices.
+    rationale: Feeding target and schedule reminder cards provide clear visual reminders of individualized feeding targets
+      and schedules, promote timely and consistent feeding, and help healthcare providers and mothers monitor feeding progress
+      and avoid missed or delayed feeds..
+    measure: Feeding target and schedule reminder cards posted at the bedside (Yes/No)
+  - idea: Assign a Breastfeeding Champion on every shift.
+    rationale: Assign a Breastfeeding Champion will help to ensure continuous breastfeeding support, provide timely guidance
+      to mothers, address breastfeeding challenges early, and promote consistent breastfeeding practices across all shifts.
+      Champions provide peer-to-peer mentorship for improving adherence to breastfeeding good practices
+    measure: '% of shifts with assigned Breastfeeding champion'
+  - idea: Introduce colour-coded bedside breastfeeding target and feeding schedule reminder cards to guide mothers and healthcare
+      providers on individualized feeding goals and timely feeding practices.
+    rationale: Feeding target and schedule reminder cards provide clear visual reminders of individualized feeding targets
+      and schedules, promote timely and consistent feeding, and help healthcare providers and mothers monitor feeding progress
+      and avoid missed or delayed feeds..
+    measure: Feeding target and schedule reminder cards posted at the bedside (Yes/No)
+- id: lack-of-a-standardized-process-protocols
+  title: Lack of a standardized process, protocols and policy for breastfeeding
+  category: All newborns
+  ideas:
+  - idea: Standardize immediate skin-to-skin contact after birth to facilitate early breastfeeding
+    rationale: Establishing a reliable skin-to-skin workflow removes system barriers and creates an opportunity for early
+      breastfeeding.
+    measure: '% of newborns receiving skin-to-skin contact immediately after birth'
+    resources:
+    - Skin-to-skin contact - Baby Friendly Initiative
+    - Carrying Your Baby Skin-to-Skin video for healthcare providers
+  - idea: Implement a “breastfeeding within 1 hour” workflow and support early access to colostrum
+    rationale: A defined workflow, clear staff responsibility and documentation can reduce missed opportunities for early
+      breastfeeding.
+    measure: '% of eligible newborns breastfed within 1 hour'
+    resources:
+    - Ten steps to successful breastfeeding
+  - idea: Implement cue-based feeding
+    rationale: Cue-based feeding responds to newborns' hunger and satiety cues rather than fixed schedules, supporting early
+      feeding readiness, effective milk intake, better feeding tolerance, and the development of healthy feeding patterns.
+    measure: '% oral feeds initiated according to documented newborn feeding cues/readiness'
+    resources:
+    - Breastfeeding resources
+  - idea: Incorporate feeding status update in every bedside handover.
+    rationale: Incorporating feeding status updates during bedside handovers ensures continuity of newborn feeding care across
+      shifts, promotes communication of feeding progress and challenges, helps identify missed or delayed feeds, and supports
+      timely adjustments to individualized feeding plans..
+    measure: '% of handovers documenting feeding status.'
+  - idea: Unrestricted entry into NBU policy for breastfeeding mothers
+    rationale: Unrestricted entry into NBU will help mothers to breastfeed their newborns on demand, reduce missed feeding
+      opportunities, promote exclusive breastfeeding, support mother–newborn bonding, and improve newborn nutritional outcomes.
+    measure: Unrestricted entry into NBU for breastfeeding mothers policy implemented (Yes/No)
+- id: mother-is-not-available-for-early
+  title: Mother is not available for early breastfeeding
+  category: All newborns
+  ideas:
+  - idea: Develop and implement a post-caesarean recovery room protocol to support early breastfeeding and/or breast milk
+      expression for clinically stable mothers
+    rationale: Implementing a post-caesarean recovery room protocol to support early breastfeeding and/or breast milk expression
+      will help to reduce delays in initiating breastfeeding or providing expressed breast milk for newborns delivered by
+      caesarean section while mothers wait in the recovery room, promoting timely feeding, optimal nutrition
+    measure: '% C-section babies breastfed within one hour'
+    resources:
+    - Supporting breastfeeding mothers who require anaesthesia and/or sedation - Baby Friendly Initiative
+  - idea: Transport expressed breast milk with newborns during transfer from the labour ward to the NBU when mothers cannot
+      accompany their babies
+    rationale: When mothers cannot accompany their referred newborns, transporting expressed breast milk with the baby helps
+      ensure continuity of feeding and reduces missed opportunities for providing breast milk during the referral and transition
+      to NBU care.
+    measure: '% of eligible referred newborns whose expressed breast milk is safely transported with them to the NBU.'
+- id: family-members-are-not-involved-in
+  title: Family members are not involved in breastfeeding support
+  category: All newborns
+  ideas:
+  - idea: Include fathers and family members during ANC, postnatal and KMC breastfeeding education.
+    rationale: Educating fathers and family members on earl breastfeeding initiation strengthens support for mothers, promotes
+      shared responsibility, reinforces breastfeeding knowledge, and encourages early initiation and continuation of breastfeeding.
+      .Family support strongly predicts successful breastfeeding.
+    measure: '% of ANC/Postnatal/KMC counselling sessions attended by family'
+    resources:
+    - Off to the best start leaflet - Baby Friendly Initiative
+    - Breastfeeding Your Small Baby video for mothers
+  - idea: Assign a family member (grandmother or experienced breastfeeding relative) as a Breastfeeding Support Partner to
+      encourage mothers and assist with appropriate breast massage and hand expression of breast milk.
+    rationale: Family involvement provides mothers with continuous practical and emotional support, reinforces breastfeeding
+      education, builds maternal confidence, addresses breastfeeding challenges, and promotes early and sustained breastfeeding
+      through trusted family involvement..
+    measure: '% of newborns with designated breastfeeding support partner.'
+- id: no-routine-monitoring-of-breastfeeding
+  title: No routine monitoring of breastfeeding
+  category: All newborns
+  ideas:
+  - idea: Daily monitoring of weight trends linked to feeding review.
+    rationale: Daily monitoring of weight trends helps assess nutritional adequacy, identify poor weight gain or excessive
+      weight loss early, and guide timely adjustments to the newborn's feeding plan.
+    measure: '% of newborns with daily weight documented .'
+  - idea: Daily individualized newborn feeding plan.
+    rationale: A daily individualized newborn feeding plan ensures that each newborn receives timely and appropriate nutrition
+      based on their clinical condition, gestational age, weight, and feeding ability. It promotes consistent feeding practices,
+      supports breastfeeding, prevents feeding-related complications, and enables regular monitoring and adjustment of feeding
+      plans according to the newborn's progress.
+    measure: '% newborns with documented feeding plan'
+  - idea: Regularly assess and record feeding duration, frequency, and estimated milk volume adjusted for gestational age
+      and clinical condition using standardized feeding charts.
+    rationale: Regularly assessing and recording feeding duration, frequency, and milk volume will help to ensure newborns
+      receive adequate and appropriate nutrition based on their gestational age and clinical condition, identify inadequate
+      feeding early, and guide timely adjustments to feeding plans to support optimal growth and recovery.
+    measure: '% of newborns with complete feeding records .'
+- id: not-enough-staff
+  title: Not enough staff
+  category: All newborns
+  ideas:
+  - idea: 'Task shifting: Train healthcare assistants to support positioning, attachment, documentation, and referral of feeding
+      problems.'
+    rationale: Task shifting to healthcare assistants expands breastfeeding support capacity, reduces the workload of clinical
+      staff, ensures timely assistance to mothers, and enables early identification and referral of breastfeeding difficulties
+      while maintaining appropriate clinical oversight.
+    measure: '% of healthcare assistants trained to support. breastfeeding'
+    resources:
+    - 'Breastfeeding counselling : a training course'
+    - 'Competency verification toolkit: Ensuring competency of direct care providers to implement the Baby-Friendly Hospital
+      Initiative'
+    - 'Baby-friendly Hospital Initiative training course for maternity staff: customisation Guide'
+  - idea: 'Task shifting: Train supportive staff/ non-clinical staff to recognize warning signs (poor feeding, lethargy, hypothermia)
+      and notify clinicians immediately.'
+    rationale: Task shifting to supportive staff/ non-clinical staff enables early recognition and prompt reporting of newborn
+      danger signs, facilitates timely clinical assessment and intervention, and reduces delays in managing complications
+      that could lead to newborn deterioration or death..
+    measure: Number of timely referrals initiated by support staff.
+  - idea: Daily Expert Mother bedside breastfeeding peer support rounds.
+    rationale: Peer support provides mothers with practical breastfeeding guidance, encouragement, and peer-to-peer support,
+      builds their confidence, addresses common breastfeeding challenges, and promotes early initiation and continuation of
+      breastfeeding.
+    measure: '% of mothers receiving peer support.'
+- id: breastfeeding-initiation-not-documented
+  title: Breastfeeding initiation not documented
+  category: All newborns
+  ideas:
+  - idea: Integrate early breastfeeding initiation fields into routine newborn care forms or admission and delivery registers.
+    rationale: Ensures systematic documentation of breastfeeding initiation within the first hour after birth.
+    measure: '% of newborn records with documented early breastfeeding initiation status.'
+  - idea: Include breastfeeding initiation status in the referral and handover documentation from the labour ward to the NBU.
+    rationale: Including breastfeeding initiation status in the referral and handover documentation will strengthen communication
+      between labour ward and NBU healthcare workers, ensure continuity of feeding support, identify newborns who have not
+      yet initiated breastfeeding, and facilitate timely breastfeeding support or early expressed breast milk provision when
+      clinically appropriate.
+    measure: '% of newborns referred from the labour ward to the NBU whose breastfeeding initiation status is documented in
+      the referral and handover form.'
+- id: lack-of-systematic-breastfeeding-data-use
+  title: Lack of systematic breastfeeding data use for quality improvement.
+  category: All newborns
+  ideas:
+  - idea: Integrate weekly data-driven feeding improvement discussion with the routine morning huddles.
+    rationale: Weekly data-driven feeding improvement discussions will help to regularly review feeding performance, identify
+      gaps and challenges, and agree on timely, evidence-based actions to improve newborn feeding practices and nutritional
+      outcomes using rapid-cycle improvement
+    measure: Number of weekly data-driven feeding improvement discussions conducted as part of routine morning huddles
+  - idea: Conduct weekly audits and provide feedback to healthcare workers on breastfeeding.
+    rationale: Conduct weekly breastfeeding data audits and provide feedback to healthcare workers.
+    measure: Conduct weekly breastfeeding data audits and provide feedback to healthcare workers.
+    resources:
+    - Level 2 Hospital Quality of Care Audit Tool
+- id: lack-of-a-standardized-process-protocols-2
+  title: Lack of a standardized process, protocols and policy for breastfeeding
+  category: Preterm and very low birth weight newborns
+  ideas:
+  - idea: Adapt and implement a standardized enteral-feeding initiation workflow, including tube-to-oral feeding progression
+      pathway
+    rationale: Adapting and implementing a standardized enteral-feeding initiation workflow promotes timely and safe initiation
+      of enteral feeding, reduce unnecessary delays and variations in feeding practices, supports early use of breast milk,
+      and ensures consistent feeding decisions based on each newborn's clinical condition.
+    measure: '% eligible newborns receiving enteral feeding within the agreed timeframe'
+    resources:
+    - WHO recommendations for care of the preterm or low-birth-weight infant
+  - idea: Introduce non-nutritive breastfeeding when clinically appropriate
+    rationale: Non-nutritive breastfeeding provides an opportunity to develop breastfeeding skills while nutritional requirements
+      can continue to be met through tube feeding.
+    measure: '% eligible newborns receiving non-nutritive breastfeeding opportunities at least once per day'
+    resources:
+    - Standards for improving the quality of care for small and sick newborns in health facilities
+    - 'Protecting, promoting and supporting breastfeeding: the baby-friendly hospital initiative for small, sick and preterm
+      newborns'
+  - idea: Adapt and implement "Express breast milk within One Hour" protocol for mothers whose newborn cannot feed directly.
+    rationale: Early milk expression improves early initiation of breast milk expression, stimulates and establishes maternal
+      milk production, ensures early availability of colostrum for newborns unable to breastfeed directly, and reduces delays
+      in providing essential maternal breast milk.
+    measure: '% of mothers whose newborn cannot feed directly and expressed breast milk within one hour'
+    resources:
+    - Ten steps to successful breastfeeding
+    - 'Protecting, promoting and supporting breastfeeding: the baby-friendly hospital initiative for small, sick and preterm
+      newborns'
+- id: staff-lack-knowledge-and-comfort-to-2
+  title: Staff lack knowledge and comfort to support breastfeeding
+  category: Preterm and very low birth weight newborns
+  ideas:
+  - idea: Display a standardized neonatal hypoglycemia treatment algorithm in visible and accessible areas of the NBU to guide
+      timely and appropriate management.
+    rationale: Displaying a standardised neonatal hypoglycemia treatment algorithm ensures healthcare providers have immediate
+      access to a clear, standardized hypoglycemia treatment algorithm, enabling timely recognition, consistent treatment,
+      appropriate escalation, and follow-up monitoring of newborns with low blood glucose.
+    measure: Standardized neonatal hypoglycemia treatment algorithm is displayed in visible and accessible areas of the NBU
+      (Yes/No)
+- id: kmc-not-initiated-early-to-support
+  title: KMC not initiated early to support breastfeeding
+  category: Preterm and very low birth weight newborns
+  ideas:
+  - idea: Assess KMC eligibility immediately after birth or admission using a standardized checklist.
+    rationale: Ensures early identification of eligible newborns for KMC, reduces delays in KMC initiation, and creates an
+      early opportunity for skin-to-skin contact, breastfeeding initiation, and colostrum access.
+    measure: '% of newborns assessed for KMC eligibility immediately after birth or admission using a standardized checklist.'
+    resources:
+    - 'Kangaroo mother care: a clinical practice guide'
+  - idea: Establish a clear handover process to ensure eligible babies are transferred for early KMC without unnecessary delays.
+    rationale: Ensures timely identification and transfer of eligible newborns for KMC, reducing delays in skin-to-skin contact
+      and creating early opportunities for breastfeeding and colostrum feeding.
+    measure: '% of eligible newborns with documented handover from the delivery room to the newborn unit for timely KMC initiation.'
+  - idea: Incorporate KMC eligibility assessment and initiation review into routine daily ward rounds
+    rationale: Promotes timely KMC initiation, providing early and sustained skin-to-skin contact that facilitates breastfeeding
+      initiation, increases opportunities for colostrum feeding, and supports maternal–newborn bonding.
+    measure: Number of KMC eligible newborns identified and initiated during ward rounds who initiate KMC.
+  - idea: Breastfeeding coaching during every KMC shift.
+    rationale: Frequent coaching helps to strengthen their knowledge and confidence, address breastfeeding difficulties early,
+      and promote effective breastfeeding and adequate breast milk intake
+    measure: '% KMC mothers coached for breastfeeding'
+  - idea: Use audio-visual breastfeeding teaching materials in the KMC unit
+    rationale: Audio-visual education materials provide mothers and caregivers with accessible, engaging, and consistent breastfeeding
+      education through visual and audio demonstrations, while putting babies in the KMC position
+    measure: Audio-visual breastfeeding education materials available in the KMC unit and used for educating mothers (Yes/No)
+    resources:
+    - Carrying Your Baby Skin-to-Skin
+    - Breastfeeding Your Small Baby video for mothers
+- id: unsafe-breast-milk-expression-and-storage
+  title: Unsafe breast milk expression and storage
+  category: Preterm and very low birth weight newborns
+  ideas:
+  - idea: Introduce a "Clean Hands Before Every Feed" campaign with visual reminders.
+    rationale: Clean Hands Before Every Feed" campaign with visual reminders helps to reinforce hand hygiene among healthcare
+      providers, mothers, and caregivers before every newborn feeding to reduce the risk of transmitting infection through
+      contaminated hands, prevent healthcare-associated infections, and promote safe feeding practices.
+    measure: '% of mothers performing hand hygiene before feeding/expressing.'
+  - idea: Implement standardized expressed breast milk labelling
+    rationale: Expressed breast milk labelling helps to ensure safe identification, handling, and storage of expressed breast
+      milk, prevent avoidable loss, mix-ups and contamination, maintain milk quality, and ensure newborns receive the correct
+      milk at the appropriate time
+    measure: '% expressed milk containers correctly labelled'
+  - idea: Implement standardized expressed breast milk storage and transport procedures with job aids.
+    rationale: Implementing standardized expressed breast milk storage and transport procedures will help to ensure safe and
+      consistent storage and transportation of expressed breast milk, prevent contamination and deterioration of milk quality,
+      and ensure newborns receive the correct milk safely and in a timely manner. Job aids help healthcare providers and caregivers
+      follow standardized procedures.
+    measure: '% compliance with storage standards.'
+  - idea: Daily assessment of breast health (engorgement, mastitis, nipple trauma).
+    rationale: Breast health assessment will help to identify and address breast health problems early, prevent complications,
+      support effective milk production and breastfeeding, and maintain maternal comfort.
+    measure: '% of mothers receiving breast assessment.'
+- id: no-routine-monitoring-of-breastfeeding-2
+  title: No routine monitoring of breastfeeding
+  category: Preterm and very low birth weight newborns
+  ideas:
+  - idea: Adapt and implement a standardized blood glucose monitoring protocol for newborns identified as being at risk of
+      hypoglycemia
+    rationale: Blood glucose monitoring ensures early detection of low blood glucose, guides prompt clinical interventions,
+      reduces variations in monitoring practices, and prevents complications associated with untreated hypoglycemia, including
+      neurological injury.
+    measure: '% of at-risk newborns who receive blood glucose monitoring according to the facility protocol.'
+  - idea: Adapt and implement the Hypoglycemia Risk Assessment Tool completed at birth.
+    rationale: Completing a Hypoglycemia Risk Assessment Tool at birth helps identify newborns who are at increased risk of
+      developing low blood glucose (hypoglycemia), so that appropriate preventive measures, early feeding, and timely blood
+      glucose monitoring can be initiated.
+    measure: '% Preterm/VLBW newborns with a completed hypoglycemia risk assessment at birth.'

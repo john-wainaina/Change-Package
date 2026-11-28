@@ -5,6 +5,21 @@ Format: `## [version] – Date`, then bullet points grouped by module or type of
 
 ---
 
+## [Unreleased] – November 2026
+
+### Added
+- **Oxygen therapy** module — 8 coverage gaps, 33 change ideas
+- **Breastfeeding** module — 14 coverage gaps, 43 change ideas (grouped by population: all newborns / preterm and very low birth weight newborns)
+- Clickable how-to steps on the home page and in the journey strip
+
+### Changed
+- Official NEST360 logo in the header
+- Change ideas start collapsed; care/data quality grouping replaced by one label ("Common causes of low coverage")
+- Acronyms are spelled out automatically at build time (see `ACRONYM_GROUPS` in `build/build.py`)
+- Excel converter accepts several resources per cell (one per line)
+
+---
+
 ## [1.0] – August 2025
 
 **Initial release** — built from the NEST360 Change Package (August 2025).

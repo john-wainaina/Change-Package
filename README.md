@@ -9,7 +9,7 @@ An interactive web tool for browsing and searching the NEST360 Change Package â€
 ## Table of contents
 
 1. [What this repository contains](#1-what-this-repository-contains)
-2. [How the tool is updated and deployed](#2-how-the-tool-is-updated-and-deployed; ideally after evert 2-3 months)
+2. [How the tool is updated and deployed](#2-how-the-tool-is-updated-and-deployed)
 3. [Updating the content â€” the Excel workflow](#3-updating-the-content--the-excel-workflow)
    - [The normal update process](#31-the-normal-update-process)
    - [Multiple resources per change idea](#32-multiple-resources-per-change-idea)

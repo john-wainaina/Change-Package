@@ -1,0 +1,221 @@
+id: oxygen
+name: Oxygen therapy
+short: Oxygen therapy
+gaps:
+- id: lack-of-a-standardized-process-protocols
+  title: Lack of a standardized process, protocols and policy for oxygen therapy
+  ideas:
+  - idea: Introduce a Probe-First Admission Protocol (apply probe before oxygen).
+    rationale: Applying probe first for SpO₂ monitoring ensures oxygen therapy begins with objective monitoring rather than
+      estimation.
+    measure: '% of newborns with pulse oximeter applied before oxygen initiation.'
+    resources:
+    - 'Oxygen therapy for children: a manual for health workers (2016)'
+  - idea: Adopt and consistently implement a "Blend oxygen Before You Deliver" policy.
+    rationale: Oxygen blending reduces exposure to excessive FiO₂, promotes controlled oxygen delivery, and minimizes the
+      risk of hypoxemia and hyperoxemia in newborns.
+    measure: '% of oxygen therapy initiated using blended oxygen'
+    resources:
+    - NEST360 Clinical Modules
+  - idea: 'Treat oxygen as a drug: Standardize oxygen prescriptions by physician to document indication, target SpO₂, FiO₂/flow
+      rate, and weaning or discontinuation plan'
+    rationale: Standardize oxygen prescriptions by physicians will help to improve safe and individualized oxygen therapy
+      through clear prescribing, appropriate titration, and timely weaning or discontinuation of oxygen.
+    measure: '% of newborns receiving oxygen therapy with complete and documented oxygen prescriptions.'
+  - idea: 'Implement a nurse-led emergency Oxygen time-out after Stabilisation.
+
+
+      Empower the nurse team leader to initiate a brief oxygen time-out after stabilization to confirm the indication, prescribed
+      SpO₂ target, current FiO₂, and whether oxygen can be safely weaned'
+    rationale: Nurse led an emergency oxygen time-out ensure behavioural change that makes 100% oxygen the default setting
+      even after the emergency has passed and encourages prompt reassessment and reduction of oxygen concentration
+    measure: '% of emergency cases with documented oxygen reassessment.'
+  - idea: Standardize nasal cannula flow rates according to newborn weight .
+    rationale: Standardize nasal cannula oxygen flow rates according to newborn weight will reduce variations in clinical
+      practice, minimize the risk of inadequate or excessive oxygen administration, and support achievement of target oxygen
+      saturation levels while reducing oxygen-related complications.
+    measure: '% of newborns receiving oxygen via nasal cannula with flow rates appropriate for their weight'
+  - idea: Develop and implement a nurse-led oxygen adjustment protocol/algorithm within agreed clinical limits.
+    rationale: Nurse-led oxygen adjustment protocol empowers nurses to adjust oxygen promptly within approved clinical limits,
+      reduces delays in waiting for physician decisions, and promotes timely, safe oxygen titration.
+    measure: '% of oxygen adjustments completed according to nurse-led algorithm.'
+- id: staff-lack-knowledge-and-comfort-with
+  title: Staff lack knowledge and comfort with oxygen therapy
+  ideas:
+  - idea: 'Post a bedside visual reminder showing the recommended SPO2 device monitoring alarm settings in the newborn unit.
+
+
+      - Lower alarm limit of 89% and high limit at 96% with a 20 second delay as default to all devices'
+    rationale: Posting bedside visual reminders promotes consistent and correct SpO₂ alarm settings, reduces configuration
+      errors, and helps healthcare providers promptly identify deviations, supporting safer oxygen monitoring and improved
+      care for small and sick newborns.
+    measure: '% of monitors with correctly programmed SpO2 alarm limit.'
+    resources:
+    - 'Oxygen therapy for children: a manual for health workers (2016)'
+  - idea: Integrate SPO2 device monitoring alarm-setting verification into regular spot checks by supervisors and provide
+      feedback to nursing teams.
+    rationale: Regular supervisory spot checks and feedback reinforce adherence to recommended SpO₂ alarm settings, identify
+      gaps in practice, and promote continuous improvement in the safety and quality of oxygen monitoring.
+    measure: '% of supervisory spot checks in which SpO₂ device alarm settings are verified, and feedback is provided to the
+      nursing team.'
+    resources:
+    - NEST360 Clinical Modules
+  - idea: Post brightly colored target SpO₂ ranges at every cot/incubator or on walls near the point of care.
+    rationale: Visible reminders reinforce correct practice during routine care, reduce reliance on memory, and minimize errors
+      during shifts.
+    measure: Visible SpO₂ target range posted near the point of care (Yes/No).
+    resources:
+    - Clinical Scenarios - NEST360
+  - idea: Introduce bedside oxygen titration charts and mount the chart on the wall for immediate reference during intervention.
+    rationale: Bedside oxygen titration charts provide immediate guidance for oxygen titration, promote consistent evidence-based
+      practice, and support timely, appropriate oxygen adjustments to maintain target SpO₂ levels.
+    measure: Bedside oxygen titration charts mounted on the wall for immediate reference (Yes/No)
+    resources:
+    - Standards for improving the quality of care for small and sick newborns in health facilities
+  - idea: Conduct competency-based oxygen therapy training.
+    rationale: Competency-based oxygen therapy training improves healthcare workers' knowledge and practical skills and adherence
+      to protocols to ensure safe, appropriate, and effective oxygen therapy for newborns.
+    measure: '% of nurses and physicians who pass the oxygen therapy competency assessment'
+  - idea: Conduct scenario-based weekly drills to strengthen nurses' skills in titrating oxygen based on SpO₂ readings.
+    rationale: Scenario-based drills will help to strengthen nurses' competency and confidence in using SpO₂ readings to guide
+      oxygen titration, promoting safer and more accurate oxygen administration and reducing reliance on clinical appearance
+      alone.
+    measure: '% of staff demonstrated correct oxygen titration competency.'
+  - idea: Provide bedside mentorship and supportive supervision.
+    rationale: Mentorship will reinforce oxygen therapy skills through real-time clinical observation, mentorship and feedback.
+    measure: Number of mentorship sessions conducted per month.
+  - idea: Review hyperoxia events during daily ward rounds and perform a bedside demonstration on how to titrate oxygen downwards
+    rationale: Hyperoxia review and bedside oxygen titration demonstration promotes early identification and correction of
+      hyperoxia, strengthens staff competency in oxygen titration, and reduces the risk of oxygen-related complications in
+      newborns.
+    measure: Number of hyperoxia reviews conducted daily.
+- id: staff-not-motivated
+  title: Staff not motivated
+  ideas:
+  - idea: Introduce monthly staff recognition and appreciation demonstrating good practices in oxygen therapy, other neonatal
+      care and quality improvement using
+    rationale: Recognizes and reinforces good clinical practices, strengthens staff motivation and teamwork, and encourages
+      sustained engagement in improving oxygen therapy, neonatal care and quality improvement.
+    measure: "Number of staff recognized each month or \nStaff recognition conducted per month (Yes/No)"
+- id: not-enough-staff
+  title: Not enough staff
+  ideas:
+  - idea: Orient parents/caregivers on recognizing SpO₂ monitor alarms and promptly notifying nursing staff when alarms sound
+      or probes become detached.
+    rationale: Task shifting to parents or caregivers promotes early notification of SpO₂ monitoring alarms and problems,
+      supports timely staff response, and strengthens newborn safety.
+    measure: '% of parents/caregivers oriented on recognizing SpO₂ alarms and detached probes.'
+  - idea: "Task-shift basic oxygen therapy monitoring support activities to trained healthcare assistants. \n\n(including\
+      \ checking equipment connections, observing oxygen delivery devices, identifying detached SpO₂ probes, and promptly\
+      \ reporting alarms or abnormalities to nursing staff.)"
+    rationale: Task shifting to healthcare assistants helps to strengthen monitoring support, promotes early identification
+      of equipment-related problems, enables timely nursing responses, and reduces nurses' workload in understaffed newborn
+      units.
+    measure: '% of healthcare assistants trained and oriented on their assigned oxygen therapy monitoring support responsibilities.'
+- id: shortage-of-functional-equipment-and-consumables
+  title: Shortage of functional equipment and consumables
+  ideas:
+  - idea: Conduct a pulse oximeter availability and functionality assessment and present the identified gaps to hospital management
+      with a resource mobilization action plan.
+    rationale: Conducting pulse oximeter availability and functionality assessment provides evidence of equipment gaps and
+      supports hospital management to prioritize resources and improve access to reliable oxygen saturation monitoring.
+    measure: Pulse oximeter availability and functionality assessment conducted and presented to management (Yes/No)
+    resources:
+    - Quantification and Costing Tools for Oxygen Delivery and Pulse Oximetry | PATH
+  - idea: Develop and implement a scheduled preventive maintenance for pulse oximetry in collaboration with biomedical engineers.
+    rationale: Preventive maintenance ensures regular equipment inspection and maintenance, reduces unexpected device failures,
+      and promotes reliable and uninterrupted oxygen saturation monitoring.
+    measure: '% of pulse oximeters receiving preventive maintenance according to the established schedule.'
+  - idea: Introduce a daily pulse oximeter allocation and tracking system, with clear clinical prioritization criteria, to
+      ensure available devices are appropriately shared across the newborn unit.
+    rationale: Daily pulse oximeter allocation and tracking system. Promotes equitable and efficient use of available pulse
+      oximeters, prioritizes newborns according to clinical needs, and minimizes interruptions in oxygen saturation monitoring.
+    measure: Number of days per week available pulse oximeters allocated according to established clinical prioritization
+      criteria.
+  - idea: 'Establish and implement a standardized stock monitoring and replenishment system for essential oxygen therapy consumables.
+
+
+      (includes defined minimum and maximum stock levels, daily inventory monitoring, monthly consumption forecasting, and
+      timely coordination with the pharmacy and procurement departments to ensure replenishment.)'
+    rationale: Stock monitoring and replenishment system ensures timely identification and replenishment of stock shortages,
+      promoting continuous availability of essential oxygen therapy consumables and uninterrupted newborn care.
+    measure: Stock monitoring and replenishment system established and implemented regularly (Yes/No)
+  - idea: Establish a routine oxygen supply monitoring and maintenance system, with functional backup oxygen sources and a
+      clear escalation plan for supply interruptions.
+    rationale: oxygen supply monitoring and backup oxygen sources prevents unexpected oxygen supply interruptions and ensure
+      continuous access to oxygen for newborns requiring respiratory support.
+    measure: Number of oxygen supply interruption events per month in the newborn unit.
+- id: no-routine-monitoring-of-oxygen-therapy
+  title: No routine monitoring of oxygen therapy
+  ideas:
+  - idea: "Implement the Three Critical Moments using Pulse Oximetry \n\n(At admission, during ward rounds and scheduled nursing\
+      \ observations, and During clinical deterioration)"
+    rationale: Establish routine pulse oximetry monitoring at three critical moments will ensure safe titration of oxygen
+      therapy to reduce the risk of hypoxia and hyperoxia.
+    measure: '% of admitted newborns with SpO₂ measured and documented at admission. .'
+    resources:
+    - 'Oxygen therapy for children: a manual for health workers (2016)'
+  - idea: "Standardize and post reminders on the frequency of SpO₂ monitoring based on newborn stability. \n\n- Monitor SpO₂\
+      \ hourly for unstable babies and every 3-4 hours for stable babies"
+    rationale: Consistent and frequent monitoring of newborns according to the baby's condition allows timely oxygen titration.
+    measure: '% of infants with SpO₂ documented according to protocol.'
+    resources:
+    - NEST360 Clinical Modules
+  - idea: "Implement a “Right Alarm Limits Every Shift” check: \n\nInclude observation and verification of prescribed SpO₂\
+      \ target ranges, alarm settings, SPO2 levels and trend status in every nursing shift handover."
+    rationale: Establish a standardized alarm-limit verification process at every shift and during clinical rounds; increase
+      the proportion of time newborns spent within the desired oxygen saturation range through early detection and management
+      of oxygen therapy problems
+    measure: Observation and verification of prescribed SpO₂ target ranges, alarm settings SPO2 levels and trend status included
+      in every nursing shift handover (Yes/NO)
+    resources:
+    - Clinical Scenarios - NEST360
+  - idea: Conduct daily oxygen needs and readiness for weaning assessment during routine ward rounds.
+    rationale: Daily oxygen need assessment encourages proactive reduction of oxygen when clinically appropriate to prevent
+      prolonged oxygen exposure and supports early weaning.
+    measure: '% of daily rounds conducted with oxygen need and readiness for weaning assessment.'
+    resources:
+    - Standards for improving the quality of care for small and sick newborns in health facilities
+- id: oxygen-therapy-not-documented
+  title: Oxygen therapy not documented
+  ideas:
+  - idea: Integrate oxygen assessment into the routine neonatal vital-sign chart by adding columns for documenting SpO₂ together
+      with target SpO₂, FiO₂/flow, and mandatory action/response whenever oxygen support is changed.
+    rationale: Integrating oxygen assessment into the routine neonatal vital-sign chart will improve easy documentation, handover
+      communication, and reduce the risk of continuing inappropriate oxygen therapy because changes in oxygen requirement
+      are not recognized or communicated.
+    measure: '% of newborns with complete oxygen assessment documentation as per the standard .'
+  - idea: Include oxygen saturation targets in admission and nursing care plan documentation for every baby who needs oxygen
+      therapy.
+    rationale: When targets are clearly recorded alongside other nursing care plans, it becomes an expected part of routine
+      assessment and decision-making. This integration also helps identify deviations from targets and facilitates discussion
+      during rounds.
+    measure: '% of babies'' nursing plans with documented SpO₂ target.'
+- id: lack-of-systematic-oxygen-therapy-data
+  title: Lack of systematic oxygen therapy data use for quality improvement
+  ideas:
+  - idea: Conduct biweekly observations of oxygen therapy practices using the Quality of Care Self-Assessment Tool, and provide
+      feedback based on the findings.
+    rationale: Regular observation and feedback help care teams recognize performance gaps, adhere to correct practices, and
+      make rapid adjustments before unsafe oxygen practices become routine.
+    measure: '% of oxygen therapy care provided according to the standard during observation checklist .'
+    resources:
+    - Level 2 Hospital Quality of Care Audit Tool
+  - idea: Conduct data-driven daily/weekly oxygen safety huddles to reduce the risk associated with oxygen therapy.
+    rationale: Regular data-driven huddles promote early identification of oxygen therapy-related risks, supports timely corrective
+      actions, and strengthens team communication and accountability for safer oxygen management.
+    measure: Number of data-driven daily/weekly oxygen huddles conducted.
+  - idea: Review oxygen therapy -related incidents during mortality and morbidity audit meetings by HCW.
+    rationale: Oxygen-related incidents review and discussion promotes learning from oxygen-therapy related incidents, identifies
+      gaps in clinical practice, and informs targeted improvements to strengthen oxygen therapy safety and newborn outcomes.
+    measure: "% of oxygen therapy-related incidents reviewed and discussed with mortality audit. Or \n% of mortality audit\
+      \ meetings conducted with Oxygen therapy-related incidents review and discussion"
+  - idea: Implement monthly WIT-led oxygen stewardship audits using charts of newborns who received oxygen therapy, followed
+      by feedback and action planning with the clinical team.
+    rationale: WIT-led oxygen stewardship audits and action planning promote appropriate oxygen use, identify gaps in clinical
+      practice, and supports data-driven improvement through regular audits, team feedback, and action planning
+    measure: Monthly oxygen audit conducted (Yes/No).
+  - idea: Display annotated run charts showing the quality of oxygen therapy performance.
+    rationale: Visual performance displays promote data-driven decision-making, track improvement progress, identify gaps,
+      and motivate staff by recognizing achievements and strengthening ownership of oxygen therapy quality improvement.
+    measure: '% of weeks with updated annotated run charts displayed.'

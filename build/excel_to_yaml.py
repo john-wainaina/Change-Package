@@ -45,6 +45,19 @@ MODULE_META = {
     "Infection Prevention Control (IPC)": {
         "id": "ipc", "name": "Infection Prevention and Control (IPC)", "short": "IPC",
     },
+    "Oxygen therapy": {
+        "id": "oxygen", "name": "Oxygen therapy", "short": "Oxygen therapy",
+    },
+    # Breastfeeding has two populations in Excel. Both feed ONE module; the
+    # population becomes the gap "category" (shown as a filter on the module page).
+    "Breastfeeding for all newborns": {
+        "id": "breastfeeding", "name": "Breastfeeding", "short": "Breastfeeding",
+        "category": "All newborns",
+    },
+    "Breastfeeding for Preterm/VLBW newborns": {
+        "id": "breastfeeding", "name": "Breastfeeding", "short": "Breastfeeding",
+        "category": "Preterm and very low birth weight newborns",
+    },
 }
 
 # ── Normalise strings for fuzzy matching (handles minor punctuation diffs) ─────
@@ -58,6 +71,10 @@ def _norm(s):
     s = re.sub(r'\s+', ' ', s).strip()  # collapse whitespace
     return s
 
+def _clean(x):
+    """Tidy a text cell: non-breaking / repeated spaces collapsed, ends trimmed."""
+    return re.sub(r'[ \t\xa0]+', ' ', str(x)).strip() if x else ""
+
 # ── Slugify a gap title to a stable URL-safe id ────────────────────────────────
 def _slugify(title):
     s = title.lower()
@@ -69,13 +86,15 @@ def _slugify(title):
 
 # ── Load existing YAML to preserve gap_ids and gap_type/category metadata ──────
 def _load_existing_yaml():
-    """Returns two dicts:
-      gap_ids   : {mod_id: {norm_title: gap_id}}
-      gap_meta  : {mod_id: {norm_title: {'gap_type': ..., 'category': ...}}}
+    """Returns two dicts, keyed first by module id then by normalised title
+    (and also by "title|category" so same-titled gaps in different categories
+    stay separate):
+      gap_ids   : {mod_id: {key: gap_id}}
+      gap_meta  : {mod_id: {key: {'gap_type', 'category', 'resources'}}}
     """
     gap_ids  = defaultdict(dict)
     gap_meta = defaultdict(dict)
-    for xl_name, meta in MODULE_META.items():
+    for meta in MODULE_META.values():
         mod_id = meta["id"]
         path = DATA_DIR / f"{mod_id}.yaml"
         if not path.exists():
@@ -84,12 +103,14 @@ def _load_existing_yaml():
             mod = yaml.safe_load(f)
         for g in mod.get("gaps", []):
             nt = _norm(g["title"])
-            gap_ids[mod_id][nt] = g["id"]
-            gap_meta[mod_id][nt] = {
+            m = {
                 "gap_type":  g.get("gap_type"),
                 "category":  g.get("category"),
                 "resources": g.get("resources") or [],   # gap-level resources
             }
+            for key in (nt + "|" + (g.get("category") or ""), nt):
+                gap_ids[mod_id].setdefault(key, g["id"])
+                gap_meta[mod_id].setdefault(key, m)
     return gap_ids, gap_meta
 
 # ── Resource parser ────────────────────────────────────────────────────────────
@@ -114,7 +135,12 @@ def _build_resource_parser():
         if not s:
             return []
 
-        # ── Preferred: comma-separated ──────────────────────────────────────
+        # ── Best: one resource per line (Alt+Enter in the Excel cell) ───────
+        if '\n' in s:
+            lines = [re.sub(r'[\s,]+$', '', p.strip()) for p in s.split('\n')]
+            return [norm_to_canon.get(_norm(p), p) for p in lines if p]
+
+        # ── Also fine: comma-separated ──────────────────────────────────────
         if ',' in s:
             parts = [p.strip() for p in s.split(',') if p.strip()]
             # Map each part to canonical name if possible
@@ -183,11 +209,11 @@ def convert():
     unknown_modules = set()
 
     for row in data:
-        xl_mod  = str(row[0]).strip() if row[0] else ""
-        xl_gap  = str(row[1]).strip() if row[1] else ""
-        idea    = str(row[2]).strip() if row[2] else ""
-        rat     = str(row[3]).strip() if row[3] else ""
-        measure = str(row[4]).strip() if row[4] else ""
+        xl_mod  = _clean(row[0])
+        xl_gap  = _clean(row[1])
+        idea    = _clean(row[2])
+        rat     = _clean(row[3])
+        measure = _clean(row[4])
         res_raw = row[5]
 
         if xl_mod not in MODULE_META:
@@ -211,39 +237,48 @@ def convert():
 
     # ── Build and write YAML per module ────────────────────────────────────────
     warnings = []
+    built = {}      # mod_id -> {"meta": ..., "gaps": [...], "ids": set()}
     for xl_mod, meta in MODULE_META.items():
         mod_id   = meta["id"]
         mod_gaps = modules_data[xl_mod]
+        cat      = meta.get("category")
 
         if not mod_gaps:
             print(f"  WARNING: No data found for {xl_mod} — skipping.")
             continue
 
-        gaps_out = []
+        entry = built.setdefault(mod_id, {"meta": meta, "gaps": [], "ids": set()})
         for gap_title, ideas in mod_gaps.items():
             nt = _norm(gap_title)
 
-            # Stable gap ID: reuse existing if title matches, else generate new
-            if nt in gap_ids[mod_id]:
+            # Stable gap ID: reuse existing if title (+category) matches, else generate
+            key = nt + "|" + cat if cat else nt
+            if key in gap_ids[mod_id]:
+                gid = gap_ids[mod_id][key]
+            elif nt in gap_ids[mod_id] and not cat:
                 gid = gap_ids[mod_id][nt]
             else:
                 gid = _slugify(gap_title)
+                n = 2
+                base = gid
+                while gid in entry["ids"]:
+                    gid = f"{base}-{n}"; n += 1
                 warnings.append(
-                    f"  NEW gap in {xl_mod}: '{gap_title}' → id='{gid}' "
-                    f"(add gap_type/category to resource_links.yaml if needed)"
-                )
+                    f"  NEW gap in {xl_mod}: '{gap_title}' → id='{gid}'")
+            entry["ids"].add(gid)
 
-            # Preserve gap_type, category, and gap-level resources from YAML
-            existing = gap_meta[mod_id].get(nt, {})
+            # Preserve category and gap-level resources from existing YAML
+            existing = gap_meta[mod_id].get(key) or gap_meta[mod_id].get(nt, {})
             gap_obj  = {"id": gid, "title": gap_title}
             if existing.get("gap_type"):
                 gap_obj["gap_type"] = existing["gap_type"]
-            if existing.get("category"):
+            if cat:
+                gap_obj["category"] = cat
+            elif existing.get("category"):
                 gap_obj["category"] = existing["category"]
             if existing.get("resources"):
                 gap_obj["resources"] = existing["resources"]
 
-            # Ideas
             ideas_out = []
             for idea in ideas:
                 io = {
@@ -255,22 +290,29 @@ def convert():
                     io["resources"] = idea["resources"]
                 ideas_out.append(io)
             gap_obj["ideas"] = ideas_out
-            gaps_out.append(gap_obj)
+            entry["gaps"].append(gap_obj)
 
-        mod_yaml = {
-            "id":    mod_id,
-            "name":  meta["name"],
-            "short": meta["short"],
-            "gaps":  gaps_out,
-        }
-
+    for mod_id, entry in built.items():
+        meta, gaps_out = entry["meta"], entry["gaps"]
+        mod_yaml = {"id": mod_id, "name": meta["name"], "short": meta["short"], "gaps": gaps_out}
         out_path = DATA_DIR / f"{mod_id}.yaml"
         with open(out_path, "w", encoding="utf-8") as f:
             yaml.dump(mod_yaml, f, allow_unicode=True, default_flow_style=False,
                       sort_keys=False, width=120, indent=2)
-
         n_ideas = sum(len(g["ideas"]) for g in gaps_out)
         print(f"  ✓ {out_path.name}  —  {len(gaps_out)} gaps, {n_ideas} ideas")
+
+    # Resource names with no entry in resource_links.yaml (they show as plain text)
+    try:
+        known = set((yaml.safe_load(open(DATA_DIR / "resource_links.yaml")) or {}).keys())
+        used  = {r for e in built.values() for g in e["gaps"]
+                 for r in (g.get("resources") or []) + [x for i in g["ideas"] for x in i.get("resources", [])]}
+        missing = sorted(used - known)
+        if missing:
+            warnings.append("  Resource names not in data/resource_links.yaml (will show as plain text):")
+            warnings += [f"    - {m}" for m in missing]
+    except Exception:
+        pass
 
     if warnings:
         print()

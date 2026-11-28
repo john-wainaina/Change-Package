@@ -30,6 +30,12 @@
   function findMod(id){ return MODULES.find(function(m){ return m.id===id; })||null; }
   function findGap(mod,id){ if(!mod)return null; return mod.gaps.find(function(g){ return g.id===id; })||null; }
 
+  (function(){
+    var g=0,i=0; MODULES.forEach(function(m){ g+=m.gaps.length; m.gaps.forEach(function(x){ i+=x.ideas.length; }); });
+    var f=document.getElementById("footStats");
+    if(f) f.textContent=MODULES.length+" modules \u00b7 "+g+" coverage gaps \u00b7 "+i+" change ideas";
+  })();
+
   // ───── MODULE ICONS (original line-icon set, one per clinical theme) ─────
   // CPAP: lungs + airway · KMC: heart with baby mark (skin-to-skin) ·
   // Hypothermia: thermometer · Phototherapy: sun/light · IPC: shield
@@ -38,6 +44,8 @@
     kmc: '<circle cx="8.5" cy="9.2" r="3.9"/><circle cx="15.5" cy="9.2" r="3.9"/><path d="M4.6 12.2C4.6 12.2 12 20 12 20s7.4-7.8 7.4-7.8"/><circle cx="12" cy="11.5" r="1.5" fill="currentColor" stroke="none"/>',
     hypothermia: '<rect x="10.1" y="3" width="3.8" height="11.5" rx="1.9"/><circle cx="12" cy="18" r="3.4"/><line x1="12" y1="14.5" x2="12" y2="16.8"/><line x1="15" y1="6.3" x2="13.3" y2="6.3"/><line x1="15" y1="9.3" x2="13.3" y2="9.3"/>',
     phototherapy: '<circle cx="12" cy="12" r="3.8"/><line x1="12" y1="2.2" x2="12" y2="5.2"/><line x1="12" y1="18.8" x2="12" y2="21.8"/><line x1="2.2" y1="12" x2="5.2" y2="12"/><line x1="18.8" y1="12" x2="21.8" y2="12"/><line x1="5" y1="5" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19" y2="19"/><line x1="5" y1="19" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="19" y2="5"/>',
+    oxygen: '<rect x="7.5" y="9" width="9" height="12" rx="3.2"/><path d="M10 9V7.2a2 2 0 0 1 4 0V9"/><line x1="12" y1="3" x2="12" y2="5.2"/><line x1="7.5" y1="14" x2="16.5" y2="14"/>',
+    breastfeeding: '<path d="M12 3 C12 3 6.5 9.4 6.5 14 a5.5 5.5 0 0 0 11 0 C17.5 9.4 12 3 12 3 Z"/><path d="M9.6 14.6 a2.5 2.5 0 0 0 2.5 2.4"/>',
     ipc: '<path d="M12 3 L19 6 V11 C19 16 16 19.5 12 21 C8 19.5 5 16 5 11 V6 Z"/><path d="M9 12 L11 14.3 L15.3 9.7"/>'
   };
   function moduleIcon(modId, sizePx){
@@ -79,13 +87,16 @@
   //   module → step 3 active  |  gap → step 4  |  resources → step 5
   var JOURNEY_SHORT=["Check your data","List causes","Pick the gap","Choose ideas","Get started","Track progress"];
   var journeyExpanded=false;
+  var UMBRELLA_LABEL="Common causes of low coverage";
 
   function journeyStripHTML(activeStep){
     var chips="";
     INTRO_STEPS.forEach(function(s,i){
       var n=i+1;
       var cls="journey-chip"+(n===activeStep?" active":n<activeStep?" done":"");
-      chips+='<span class="'+cls+'" title="'+esc(s[1])+'"><span class="jc-num">'+n+'</span><span class="jc-label">'+esc(JOURNEY_SHORT[i])+'</span></span>';
+      var tgt=(n===1)?"#/":(n>=5)?"#/resources":"";
+      if(tgt) cls+=" link";
+      chips+='<span class="'+cls+'"'+(tgt?' data-go="'+tgt+'"':'')+' title="'+esc(s[1])+'"><span class="jc-num">'+n+'</span><span class="jc-label">'+esc(JOURNEY_SHORT[i])+'</span></span>';
       if(i<INTRO_STEPS.length-1) chips+='<span class="journey-sep">&#8250;</span>';
     });
     var detail="";
@@ -110,6 +121,9 @@
     var strip=document.getElementById("journeyStrip");
     if(!strip) return;
     var bar=document.getElementById("journeyBar");
+    strip.querySelectorAll(".journey-chip.link").forEach(function(c){
+      c.addEventListener("click",function(e){ e.stopPropagation(); location.hash=c.getAttribute("data-go"); });
+    });
     bar.addEventListener("click",function(){
       journeyExpanded=!journeyExpanded;
       var det=document.getElementById("journeyDetail");
@@ -131,7 +145,10 @@
       html+='<div class="gap-list'+(isA?' open':'')+'" data-modlist="'+mod.id+'">';
       mod.gaps.forEach(function(g){
         var isG=isA&&g.id===activeGapId;
-        html+='<div class="gap-item'+(isG?' active':'')+'" data-mod="'+mod.id+'" data-gap="'+g.id+'">'+esc(g.title)+'</div>';
+        // Same title used in two groups (e.g. Breastfeeding: all newborns / preterm): say which
+        var dup=g.category&&mod.gaps.filter(function(x){ return x.title===g.title; }).length>1;
+        html+='<div class="gap-item'+(isG?' active':'')+'" data-mod="'+mod.id+'" data-gap="'+g.id+'">'+esc(g.title)
+          +(dup?'<span class="gap-item-cat">'+esc(g.category)+'</span>':'')+'</div>';
       });
       html+='</div>';
     });
@@ -182,22 +199,28 @@
     var html='<div class="hero">';
     html+='<div class="hero-body"><div class="hero-eyebrow">NEST360 Quality Improvement</div>';
     html+='<h2>Change Package Navigator</h2>';
-    html+='<p>Browse 255 tested change ideas across 60 coverage gaps in 5 neonatal care modules. Select a module to find common causes of low coverage, or search across all modules.</p>';
+    html+='<p>Browse '+MODULES.reduce(function(t,m){return t+m.gaps.reduce(function(u,g){return u+g.ideas.length;},0);},0)+' tested change ideas across '+MODULES.reduce(function(t,m){return t+m.gaps.length;},0)+' coverage gaps in '+MODULES.length+' neonatal care modules. Select a module to find common causes of low coverage, or search across all modules.</p>';
     html+='<div class="hero-meta"><span class="version-tag">Change Package v'+esc(VERSION)+'</span><span class="hero-meta-sep">&#183;</span><span>August 2025</span></div></div>';
     html+='</div>';
 
     html+='<div class="section-label">How to use this resource</div>';
     html+='<div class="steps-grid">';
-    INTRO_STEPS.forEach(function(s){
-      html+='<div class="step-card"><div class="step-num">'+esc(s[0])+'</div><p>'+esc(s[1])+'</p></div>';
+    // Step 1-4 lead to the clinical area picker (gaps and change ideas live inside
+    // each area); steps 5-6 lead to Additional Resources.
+    var STEP_GO=["Choose your area","Choose your area first","Choose your area first","Choose your area first","See resources","See resources"];
+    INTRO_STEPS.forEach(function(s,i){
+      html+='<div class="step-card clickable" role="button" tabindex="0" data-step="'+(i+1)+'">'
+        +'<div class="step-num">'+esc(s[0])+'</div><p>'+esc(s[1])+'</p>'
+        +'<span class="step-go">'+STEP_GO[i]+' &#8594;</span></div>';
     });
     html+='</div>';
 
-    html+='<div class="section-label">Clinical modules</div>';
-    html+='<div class="module-grid">';
+    html+='<div class="section-label" id="modulesSection">Clinical modules</div>';
+    html+='<div class="pick-hint" id="pickHint"></div>';
+    html+='<div class="module-grid" id="moduleGrid">';
     // Module accent colours stay strictly within NEST360's confirmed brand family
     // (navy + two tints, teal + one shade, gold) — no invented off-brand hues.
-    var COLORS=["#094267","#0f8b8d","#c99a3c","#0a6668","#5f849c"];
+    var COLORS=["#094267","#0f8b8d","#c99a3c","#0a6668","#5f849c","#2d6a8a","#a67c2e"];
     MODULES.forEach(function(mod,i){
       var ideaCount=mod.gaps.reduce(function(s,g){ return s+g.ideas.length; },0);
       var cq=mod.gaps.filter(function(g){ return g.gap_type==="Care quality"||g.category; }).length;
@@ -214,6 +237,27 @@
     contentEl.querySelectorAll(".module-card").forEach(function(el){
       el.addEventListener("click",function(){ navigate(el.getAttribute("data-mod"),null); });
     });
+    contentEl.querySelectorAll(".step-card.clickable").forEach(function(el){
+      function go(){
+        var n=parseInt(el.getAttribute("data-step"),10);
+        if(n>=5){ location.hash="#/resources"; return; }
+        pickArea(n===1?"Which clinical area has the coverage gap you want to address?"
+                      :"Pick a clinical area first. The causes (gaps) and change ideas are inside each one.");
+      }
+      el.addEventListener("click",go);
+      el.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+    });
+  }
+
+  // Scroll to the clinical area cards, show a short prompt, and flash the cards.
+  function pickArea(msg){
+    var sec=document.getElementById("modulesSection");
+    var hint=document.getElementById("pickHint");
+    var grid=document.getElementById("moduleGrid");
+    if(!sec) return;
+    if(hint){ hint.textContent=msg; hint.classList.add("show"); }
+    sec.scrollIntoView({behavior:"smooth",block:"start"});
+    if(grid){ grid.classList.remove("flash"); void grid.offsetWidth; grid.classList.add("flash"); }
   }
 
   // ───── MODULE OVERVIEW ─────
@@ -232,11 +276,14 @@
     html+='</div>';
 
     // Build filter chips for gap_type or IPC categories
-    var types=[...new Set(mod.gaps.map(function(g){ return g.gap_type||g.category||"General"; }))].filter(Boolean);
+    // Care quality / data quality grouping removed: all gaps sit under one umbrella label.
+    // Only modules with their own sub-categories (IPC) keep a filter.
+    var types=[...new Set(mod.gaps.map(function(g){ return g.category; }))].filter(Boolean);
     var hasFilter=types.length>1;
+    html+='<div class="section-label">'+UMBRELLA_LABEL+'</div>';
     if(hasFilter){
       html+='<div class="filter-bar" id="filterBar">';
-      html+='<button class="filter-chip active" data-filter="all">All</button>';
+      html+='<button class="filter-chip active" data-filter="all">Show every cause</button>';
       types.forEach(function(t){
         html+='<button class="filter-chip" data-filter="'+esc(t)+'">'+esc(t)+'</button>';
       });
@@ -245,9 +292,9 @@
 
     html+='<div class="gap-card-grid" id="gapCardGrid">';
     mod.gaps.forEach(function(g){
-      var typeLabel=g.gap_type||g.category||"General";
+      var typeLabel=g.category||"";
       html+='<div class="gap-card" data-mod="'+mod.id+'" data-gap="'+g.id+'" data-type="'+esc(typeLabel)+'">';
-      html+='<div class="gc-label">'+esc(typeLabel)+'</div>';
+      if(typeLabel) html+='<div class="gc-label">'+esc(typeLabel)+'</div>';
       html+='<h4>'+esc(g.title)+'</h4>';
       html+='<div class="gc-count">'+g.ideas.length+' change idea'+(g.ideas.length===1?'':'s')+'</div>';
       html+='</div>';
@@ -285,7 +332,7 @@
 
   // ───── GAP DETAIL ─────
   function renderGap(mod,g){
-    var typeLabel=g.gap_type||g.category||"";
+    var typeLabel=g.category||"";
     var html=journeyStripHTML(4);
     html+='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>';
     html+='<a href="#/'+encodeURIComponent(mod.id)+'" data-nav-mod>'+esc(mod.name)+'</a><span class="sep">&#9656;</span>'+esc(g.title)+'</div>';
@@ -343,9 +390,7 @@
         if(!wasOpen){ item.classList.add("open"); updateBtnText(item); }
       });
     });
-    // Open first by default
-    var first=contentEl.querySelector(".idea-item");
-    if(first){ first.classList.add("open"); updateBtnText(first); }
+    // All change ideas start closed so no single idea looks like the recommended one.
 
     // Copy link
     document.getElementById("copyLinkBtn").addEventListener("click",function(){
@@ -363,7 +408,7 @@
     var html=journeyStripHTML(5);
     html+='<div class="breadcrumb"><a href="#/" data-nav-home>Home</a><span class="sep">&#9656;</span>Additional Resources</div>';
     html+='<h2 class="res-title">Additional Resources</h2>';
-    html+='<p class="res-intro">Supporting tools included in the NEST360 Change Package for facilitation of QI meetings and clinical skill assessment.</p>';
+    html+='<p class="res-intro">Supporting tools included in the NEST360 Change Package for facilitation of Quality Improvement (QI) meetings and clinical skill assessment.</p>';
     ADD_RESOURCES.forEach(function(r){
       html+='<div class="res-card">';
       html+='<h3>'+esc(r.title)+'</h3>';
