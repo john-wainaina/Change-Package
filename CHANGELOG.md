@@ -6,6 +6,7 @@ Format: `## [version] – Date`, then bullet points grouped by module or type of
 ---
 
 ## [2.0] – November 2026
+- Interface: original layout and sizes, rounded tiles, NEST360 colours (navy, teal, green) in place of gold.
 
 ### Added
 - **Oxygen therapy** module — 8 coverage gaps, 33 change ideas

@@ -211,25 +211,21 @@
 
   // ───── HOME ─────
   function renderHome(){
-    var totalIdeas=0,totalGaps=0;
-    MODULES.forEach(function(m){ totalGaps+=m.gaps.length; m.gaps.forEach(function(g){ totalIdeas+=g.ideas.length; }); });
-    var html='<section class="home-intro">';
-    html+='<h2 class="home-title">Find the problem you see at your hospital, and the <span class="mark">change ideas</span> other teams have used.</h2>';
-    html+='<p>Everything here comes from the NEST360 Change Package. Work through the six steps below, or go straight to a clinical area.</p>';
-    html+='<div class="statband">';
-    html+='<div class="stat"><b>'+totalIdeas+'</b><span>change ideas</span></div>';
-    html+='<div class="stat"><b>'+totalGaps+'</b><span>gaps to choose from</span></div>';
-    html+='<div class="stat"><b>'+MODULES.length+'</b><span>clinical areas</span></div>';
-    html+='</div></section>';
+    var html='<div class="hero">';
+    html+='<div class="hero-body"><div class="hero-eyebrow">NEST360 Quality Improvement</div>';
+    html+='<h2>Change Package Navigator</h2>';
+    html+='<p>Browse '+MODULES.reduce(function(t,m){return t+m.gaps.reduce(function(u,g){return u+g.ideas.length;},0);},0)+' tested change ideas across '+MODULES.reduce(function(t,m){return t+m.gaps.length;},0)+' coverage gaps in '+MODULES.length+' neonatal care modules. Select a clinical area to find what is getting in the way, or search across all areas.</p>';
+    html+='<div class="hero-meta"><span class="version-tag">Change Package v'+esc(VERSION)+'</span><span class="hero-meta-sep">&#183;</span><span>'+esc(DATA.release_date||"November 2026")+'</span></div></div>';
+    html+='</div>';
 
-    html+='<div class="section-label">Six steps</div>';
+    html+='<div class="section-label">How to use this resource</div>';
     html+='<div class="steps-grid">';
-    // Steps 1-4 lead to the clinical area list (gaps and change ideas live inside
+    // Step 1-4 lead to the clinical area picker (gaps and change ideas live inside
     // each area); steps 5-6 lead to Additional Resources.
     var STEP_GO=["Pick an area","Pick an area to begin","Pick an area to begin","Pick an area to begin","Open resources","Open resources"];
     INTRO_STEPS.forEach(function(s,i){
       html+='<div class="step-card clickable" role="button" tabindex="0" data-step="'+(i+1)+'">'
-        +'<div class="sc-step">Step</div><span class="step-num"><span class="hl">'+(i+1)+'</span></span><p>'+esc(s[1])+'</p>'
+        +'<div class="step-num">'+esc(s[0])+'</div><p>'+esc(s[1])+'</p>'
         +'<span class="step-go">'+STEP_GO[i]+' &#8594;</span></div>';
     });
     html+='</div>';
@@ -237,12 +233,18 @@
     html+='<div class="section-label" id="modulesSection">Clinical areas</div>';
     html+='<div class="pick-hint" id="pickHint"></div>';
     html+='<div class="module-grid" id="moduleGrid">';
+    // Module accent colours stay strictly within NEST360's confirmed brand family
+    // (navy + two tints, teal + one shade, gold) — no invented off-brand hues.
+    var COLORS=["#094267","#2098a0","#30a890","#0b6f77","#5f849c","#2d6a8a","#7fcfc6"];
     MODULES.forEach(function(mod,i){
       var ideaCount=mod.gaps.reduce(function(s,g){ return s+g.ideas.length; },0);
-      html+='<div class="module-card" role="button" tabindex="0" data-mod="'+mod.id+'">';
-      html+='<div class="mc-top"><span class="mc-num">'+(i<9?'0':'')+(i+1)+'</span>'+moduleIcon(mod.id,34)+'</div>';
-      html+='<h3><span class="hl">'+esc(mod.name)+'</span></h3>';
-      html+='<div class="mc-stats"><span>'+mod.gaps.length+' gaps</span><span class="dot">&#183;</span><span>'+ideaCount+' change ideas</span></div></div>';
+      var cq=mod.gaps.filter(function(g){ return g.gap_type==="Care quality"||g.category; }).length;
+      html+='<div class="module-card" data-mod="'+mod.id+'" style="border-top-color:'+COLORS[i]+';">';
+      html+='<div class="mc-icon" style="background:'+COLORS[i]+'22;color:'+COLORS[i]+'">'+moduleIcon(mod.id,22)+'</div>';
+      html+='<h3>'+esc(mod.name)+'</h3>';
+      html+='<div class="mc-stats">';
+      html+='<span>'+mod.gaps.length+' gaps</span><span class="dot">&#183;</span><span>'+ideaCount+' change ideas</span>';
+      html+='</div></div>';
     });
     html+='</div>';
 
