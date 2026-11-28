@@ -7,6 +7,7 @@ Format: `## [version] – Date`, then bullet points grouped by module or type of
 
 ## [2.0] – November 2026
 - Interface: original layout and sizes, rounded tiles, NEST360 colours (navy, teal, green) in place of gold.
+- Selected items in the sidebar and the home tiles now use a pale tint with a thin outline instead of thick coloured bars.
 
 ### Added
 - **Oxygen therapy** module — 8 coverage gaps, 33 change ideas

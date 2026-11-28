@@ -239,7 +239,7 @@
     MODULES.forEach(function(mod,i){
       var ideaCount=mod.gaps.reduce(function(s,g){ return s+g.ideas.length; },0);
       var cq=mod.gaps.filter(function(g){ return g.gap_type==="Care quality"||g.category; }).length;
-      html+='<div class="module-card" data-mod="'+mod.id+'" style="border-top-color:'+COLORS[i]+';">';
+      html+='<div class="module-card" data-mod="'+mod.id+'">';
       html+='<div class="mc-icon" style="background:'+COLORS[i]+'22;color:'+COLORS[i]+'">'+moduleIcon(mod.id,22)+'</div>';
       html+='<h3>'+esc(mod.name)+'</h3>';
       html+='<div class="mc-stats">';
